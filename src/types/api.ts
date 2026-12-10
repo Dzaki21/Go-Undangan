@@ -22,7 +22,7 @@ export interface AuthResponse {
 export interface InvitationListItem {
   id: string;
   slug: string;
-  templateKey: 'minimalist' | 'floral' | 'dark-luxury' | 'royal-vintage';
+  templateKey: 'minimalist' | 'floral' | 'dark-luxury' | 'royal-vintage' | 'batik-modern' | 'tropical-garden' | 'art-deco' | 'pastel-lavender' | 'rustic-wood' | 'ocean-breeze';
   deployStatus: 'draft' | 'building' | 'ready' | 'failed';
   paymentStatus?: 'unpaid' | 'pending_approval' | 'approved' | 'rejected';
   paymentProofUrl?: string | null;
@@ -65,7 +65,7 @@ export interface PresetSongItem {
 
 export interface TemplateCatalogItem {
   id: string;
-  templateKey: 'minimalist' | 'floral' | 'dark-luxury' | 'royal-vintage';
+  templateKey: 'minimalist' | 'floral' | 'dark-luxury' | 'royal-vintage' | 'batik-modern' | 'tropical-garden' | 'art-deco' | 'pastel-lavender' | 'rustic-wood' | 'ocean-breeze';
   name: string;
   description: string;
   thumbnailUrl: string;

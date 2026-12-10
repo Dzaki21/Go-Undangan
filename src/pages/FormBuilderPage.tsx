@@ -21,6 +21,12 @@ const fallbackTemplates: TemplateCatalogItem[] = [
   { id: '2', templateKey: 'floral', name: 'Soft Floral Sage', description: 'Nuansa sage green & dedaunan.', thumbnailUrl: '' },
   { id: '3', templateKey: 'dark-luxury', name: 'Dark Luxury & Gold', description: 'Latar hitam dengan kilau emas.', thumbnailUrl: '' },
   { id: '4', templateKey: 'royal-vintage', name: 'Royal Vintage Burgundy', description: 'Tirai maroon beludru & chandelier emas.', thumbnailUrl: '' },
+  { id: '5', templateKey: 'batik-modern', name: 'Batik Modern', description: 'Motif batik Indonesia dimodernkan dengan warna earthy.', thumbnailUrl: '' },
+  { id: '6', templateKey: 'tropical-garden', name: 'Tropical Garden', description: 'Nuansa hijau tropis dan biru laut yang menyegarkan.', thumbnailUrl: '' },
+  { id: '7', templateKey: 'art-deco', name: 'Art Deco Glamour', description: 'Gaya art deco klasik dengan geometri mewah.', thumbnailUrl: '' },
+  { id: '8', templateKey: 'pastel-lavender', name: 'Pastel Lavender', description: 'Nuansa ungu lavender lembut yang romantis.', thumbnailUrl: '' },
+  { id: '9', templateKey: 'rustic-wood', name: 'Rustic Wood', description: 'Nuansa kayu hangat & krem alami bergaya rustic.', thumbnailUrl: '' },
+  { id: '10', templateKey: 'ocean-breeze', name: 'Ocean Breeze', description: 'Nuansa biru laut dan pasir putih yang elegan.', thumbnailUrl: '' },
 ];
 
 // ─── STEP DEFINITIONS ───
@@ -658,9 +664,9 @@ export const FormBuilderPage: React.FC<FormBuilderPageProps> = ({
   // ─── LIVE PREVIEW PANEL ───────────────
   // ═══════════════════════════════════════
   const renderLivePreview = () => {
-    const themeLabel = form.templateKey === 'minimalist' ? 'Minimalist' : form.templateKey === 'floral' ? 'Floral Sage' : form.templateKey === 'royal-vintage' ? 'Royal Vintage' : 'Dark Luxury';
-    const themeBg = form.templateKey === 'dark-luxury' ? 'bg-stone-900 text-stone-200' : form.templateKey === 'floral' ? 'bg-[#f0f4f1] text-stone-800' : form.templateKey === 'royal-vintage' ? 'bg-[#fdfaf5] text-[#442b2d]' : 'bg-[#faf8f5] text-stone-800';
-    const themeAccent = form.templateKey === 'dark-luxury' ? 'text-gold-400' : form.templateKey === 'floral' ? 'text-emerald-700' : form.templateKey === 'royal-vintage' ? 'text-[#8b1e2f]' : 'text-[#9c7b4c]';
+    const themeLabel = form.templateKey === 'minimalist' ? 'Minimalist' : form.templateKey === 'floral' ? 'Floral Sage' : form.templateKey === 'royal-vintage' ? 'Royal Vintage' : form.templateKey === 'dark-luxury' ? 'Dark Luxury' : form.templateKey === 'batik-modern' ? 'Batik Modern' : form.templateKey === 'tropical-garden' ? 'Tropical Garden' : form.templateKey === 'art-deco' ? 'Art Deco' : 'Dark Luxury';
+    const themeBg = form.templateKey === 'dark-luxury' ? 'bg-stone-900 text-stone-200' : form.templateKey === 'floral' ? 'bg-[#f0f4f1] text-stone-800' : form.templateKey === 'royal-vintage' ? 'bg-[#fdfaf5] text-[#442b2d]' : form.templateKey === 'batik-modern' ? 'bg-[#1f2621] text-[#e8d5c6]' : form.templateKey === 'tropical-garden' ? 'bg-[#162d3a] text-[#d8f3ff]' : form.templateKey === 'art-deco' ? 'bg-[#1a1a1a] text-[#e0e7f0]' : 'bg-[#faf8f5] text-stone-800';
+    const themeAccent = form.templateKey === 'dark-luxury' ? 'text-gold-400' : form.templateKey === 'floral' ? 'text-emerald-700' : form.templateKey === 'royal-vintage' ? 'text-[#8b1e2f]' : form.templateKey === 'batik-modern' ? 'text-[#d4a853]' : form.templateKey === 'tropical-garden' ? 'text-[#e9c46a]' : form.templateKey === 'art-deco' ? 'text-[#b0c4de]' : 'text-[#9c7b4c]';
 
     return (
       <div className={`rounded-2xl border border-stone-200 shadow-inner overflow-hidden ${themeBg} p-5 text-center space-y-5 h-full min-h-[400px] flex flex-col justify-between`}>

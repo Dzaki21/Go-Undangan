@@ -1,4 +1,4 @@
-export type ThemeType = 'minimalist' | 'floral' | 'dark-luxury' | 'royal-vintage';
+export type ThemeType = 'minimalist' | 'floral' | 'dark-luxury' | 'royal-vintage' | 'batik-modern' | 'tropical-garden' | 'art-deco' | 'pastel-lavender' | 'rustic-wood' | 'ocean-breeze';
 
 export interface ThemeConfig {
   id: ThemeType;
@@ -180,5 +180,212 @@ export const themes: Record<ThemeType, ThemeConfig> = {
     coverOverlay: 'bg-gradient-to-b from-[#3a0810]/85 via-[#540c17]/75 to-[#1f0307]/95',
     coverGreetingBox: 'bg-[#f8f3eb]/95 backdrop-blur-md border-2 border-[#b88e63] text-[#42171d] shadow-2xl rounded-2xl',
     coverButton: 'bg-gradient-to-r from-[#e7d8c4] to-[#f5ecdf] hover:from-[#d8c3aa] hover:to-[#ebdcc9] text-[#5a111c] font-serif font-bold tracking-wider ring-2 ring-[#9e754a]/40 shadow-lg',
+  },
+
+  'batik-modern': {
+    id: 'batik-modern',
+    name: 'Batik Modern',
+    pageBg: 'bg-[#1a140d]',
+    containerBg: 'bg-[#251d14]',
+    containerBorder: 'border-[#c49a46]/20',
+    bodyText: 'text-[#e8d5c6]',
+    mutedText: 'text-[#a88866]',
+    accentText: 'text-[#d4a853]',
+    subtleBg: 'bg-[#3d2e1f]',
+    cardBg: 'bg-[#1f2621]',
+    cardBorder: 'border-[#c49a46]/30',
+
+    headingFont: 'font-serif',
+    titleColor: 'text-[#f5e9e2]',
+    sectionSubtitleColor: 'text-[#d4a853]',
+    dividerColor: 'bg-[#d4a853]',
+
+    primaryBtn: 'bg-[#d4a853] text-[#1a140d] hover:bg-[#c59845] shadow-lg shadow-[#d4a853]/25',
+    secondaryBtn: 'bg-[#1f2621] text-[#d4a853] hover:bg-[#3d2e1f] border border-[#c49a46]/40',
+    badgeBg: 'bg-[#3d2e1f] border border-[#c49a46]/30',
+    badgeText: 'text-[#d4a853]',
+
+    showFloralDecor: false,
+    ornamentColor: 'text-[#c49a46]',
+
+    musicBtnBg: 'bg-[#1f2621]/90 text-[#d4a853] shadow-[#d4a853]/30',
+    musicBtnBorder: 'border-[#c49a46]',
+    musicBtnIcon: 'text-[#d4a853]',
+
+    coverOverlay: 'bg-[#1a140d]/80',
+    coverGreetingBox: 'bg-[#251d14]/95 backdrop-blur-md border border-[#c49a46] text-[#e8d5c6] shadow-2xl rounded-2xl',
+    coverButton: 'bg-[#d4a853] text-[#1a140d] hover:bg-[#c59845] font-serif font-bold tracking-wider ring-2 ring-[#9b7d3e]/40 shadow-lg',
+  },
+
+  'tropical-garden': {
+    id: 'tropical-garden',
+    name: 'Tropical Garden',
+    pageBg: 'bg-[#0f2027]',
+    containerBg: 'bg-[#1b323c]',
+    containerBorder: 'border-[#e9c46a]/25',
+    bodyText: 'text-[#d8f3ff]',
+    mutedText: 'text-[#a5d6e7]',
+    accentText: 'text-[#e9c46a]',
+    subtleBg: 'bg-[#2a4b5c]',
+    cardBg: 'bg-[#162d3a]',
+    cardBorder: 'border-[#e9c46a]/30',
+
+    headingFont: 'font-sans',
+    titleColor: 'text-[#e9c46a]',
+    sectionSubtitleColor: 'text-[#a5d6e7]',
+    dividerColor: 'bg-[#e9c46a]',
+
+    primaryBtn: 'bg-[#e9c46a] text-[#0f2027] hover:bg-[#d4af38] shadow-lg shadow-[#e9c46a]/25',
+    secondaryBtn: 'bg-[#162d3a] text-[#e9c46a] hover:bg-[#2a4b5c] border border-[#e9c46a]/40',
+    badgeBg: 'bg-[#2a4b5c] border border-[#e9c46a]/30',
+    badgeText: 'text-[#e9c46a]',
+
+    showFloralDecor: true,
+    ornamentColor: 'text-[#26de81]',
+
+    musicBtnBg: 'bg-[#162d3a]/90 text-[#e9c46a] shadow-[#e9c46a]/30',
+    musicBtnBorder: 'border-[#e9c46a]',
+    musicBtnIcon: 'text-[#e9c46a]',
+
+    coverOverlay: 'bg-[#0f2027]/80',
+    coverGreetingBox: 'bg-[#1b323c]/95 backdrop-blur-md border border-[#e9c46a] text-[#d8f3ff] shadow-2xl rounded-2xl',
+    coverButton: 'bg-[#e9c46a] text-[#0f2027] hover:bg-[#d4af38] font-sans font-bold tracking-wider ring-2 ring-[#a5b1c2]/40 shadow-lg',
+  },
+
+  'art-deco': {
+    id: 'art-deco',
+    name: 'Art Deco Glamour',
+    pageBg: 'bg-[#0a0a0a]',
+    containerBg: 'bg-[#141414]',
+    containerBorder: 'border-[#b0c4de]/20',
+    bodyText: 'text-[#e0e7f0]',
+    mutedText: 'text-[#849cb3]',
+    accentText: 'text-[#b0c4de]',
+    subtleBg: 'bg-[#0f0f0f]',
+    cardBg: 'bg-[#1a1a1a]',
+    cardBorder: 'border-[#b0c4de]/20',
+
+    headingFont: 'font-serif',
+    titleColor: 'text-[#b0c4de]',
+    sectionSubtitleColor: 'text-[#849cb3]',
+    dividerColor: 'bg-[#b0c4de]',
+
+    primaryBtn: 'bg-[#b0c4de] text-[#0a0a0a] hover:#a3b7d0 shadow-lg shadow-[#b0c4de]/30',
+    secondaryBtn: 'bg-[#1a1a1a] text-[#b0c4de] hover:#2a3a52 border border-[#b0c4de]/40',
+    badgeBg: 'bg-[#2a3a52] border border-[#b0c4de]/30',
+    badgeText: 'text-[#b0c4de]',
+
+    showFloralDecor: false,
+    ornamentColor: 'text-[#f39c12]',
+
+    musicBtnBg: 'bg-[#1a1a1a]/90 text-[#b0c4de] shadow-[#b0c4de]/30',
+    musicBtnBorder: 'border-[#b0c4de]',
+    musicBtnIcon: 'text-[#f39c12]',
+
+    coverOverlay: 'bg-[#0a0a0a]/85',
+    coverGreetingBox: 'bg-[#141414]/95 backdrop-blur-md border border-[#b0c4de] text-[#e0e7f0] shadow-2xl rounded-0',
+    coverButton: 'bg-[#b0c4de] text-[#0a0a0a] hover:#a3b7d0 font-serif font-bold tracking-wide ring-2 ring-[#647db9]/40 shadow-lg',
+  },
+  'pastel-lavender': {
+    id: 'pastel-lavender',
+    name: 'Pastel Lavender',
+    pageBg: 'bg-[#f8f5fc]',
+    containerBg: 'bg-[#fdfbfe]',
+    containerBorder: 'border-[#d8c4eb]/50',
+    bodyText: 'text-[#3b2d4a]',
+    mutedText: 'text-[#7c6990]',
+    accentText: 'text-[#8b5cf6]',
+    subtleBg: 'bg-[#f3edf9]',
+    cardBg: 'bg-white',
+    cardBorder: 'border-[#e4d4f4]',
+
+    headingFont: 'font-serif',
+    titleColor: 'text-[#4c1d95]',
+    sectionSubtitleColor: 'text-[#7c3aed]',
+    dividerColor: 'bg-[#c4b5fd]',
+
+    primaryBtn: 'bg-[#7c3aed] text-white hover:bg-[#6d28d9] shadow-lg shadow-[#7c3aed]/25',
+    secondaryBtn: 'bg-[#f3edf9] text-[#5b21b6] hover:bg-[#ede9fe] border border-[#ddd6fe]',
+    badgeBg: 'bg-[#ede9fe] border border-[#c4b5fd]',
+    badgeText: 'text-[#5b21b6]',
+
+    showFloralDecor: true,
+    ornamentColor: 'text-[#a78bfa]',
+
+    musicBtnBg: 'bg-white/95 text-[#6d28d9] shadow-[#7c3aed]/20',
+    musicBtnBorder: 'border-[#c4b5fd]',
+    musicBtnIcon: 'text-[#7c3aed]',
+
+    coverOverlay: 'bg-[#2e1065]/50',
+    coverGreetingBox: 'bg-white/90 backdrop-blur-md border border-[#ddd6fe] text-[#3b2d4a] shadow-2xl',
+    coverButton: 'bg-[#7c3aed] text-white hover:bg-[#6d28d9] font-serif font-semibold tracking-wide ring-2 ring-[#c4b5fd]/50 shadow-lg',
+  },
+  'rustic-wood': {
+    id: 'rustic-wood',
+    name: 'Rustic Wood',
+    pageBg: 'bg-[#f4efe6]',
+    containerBg: 'bg-[#faf7f2]',
+    containerBorder: 'border-[#c2a886]/40',
+    bodyText: 'text-[#3e2f23]',
+    mutedText: 'text-[#7a6350]',
+    accentText: 'text-[#9a5b32]',
+    subtleBg: 'bg-[#ede4d7]',
+    cardBg: 'bg-[#fffdf9]',
+    cardBorder: 'border-[#d6c2a8]',
+
+    headingFont: 'font-serif',
+    titleColor: 'text-[#4a3222]',
+    sectionSubtitleColor: 'text-[#9a5b32]',
+    dividerColor: 'bg-[#b08d6a]',
+
+    primaryBtn: 'bg-[#7c4728] text-[#faf7f2] hover:bg-[#63381f] shadow-lg shadow-[#7c4728]/25',
+    secondaryBtn: 'bg-[#ede4d7] text-[#5c3620] hover:bg-[#e2d5c3] border border-[#c2a886]',
+    badgeBg: 'bg-[#ede4d7] border border-[#c2a886]',
+    badgeText: 'text-[#6b3e24]',
+
+    showFloralDecor: true,
+    ornamentColor: 'text-[#9a5b32]',
+
+    musicBtnBg: 'bg-[#faf7f2]/95 text-[#7c4728] shadow-[#7c4728]/20',
+    musicBtnBorder: 'border-[#c2a886]',
+    musicBtnIcon: 'text-[#9a5b32]',
+
+    coverOverlay: 'bg-[#2c1c11]/60',
+    coverGreetingBox: 'bg-[#faf7f2]/92 backdrop-blur-md border border-[#c2a886] text-[#3e2f23] shadow-2xl',
+    coverButton: 'bg-[#7c4728] text-[#faf7f2] hover:bg-[#63381f] font-serif font-semibold tracking-wide ring-2 ring-[#c2a886]/50 shadow-lg',
+  },
+  'ocean-breeze': {
+    id: 'ocean-breeze',
+    name: 'Ocean Breeze',
+    pageBg: 'bg-[#f0f7fa]',
+    containerBg: 'bg-[#f8fcfe]',
+    containerBorder: 'border-[#93c5fd]/40',
+    bodyText: 'text-[#1e3a5f]',
+    mutedText: 'text-[#5b7c99]',
+    accentText: 'text-[#0284c7]',
+    subtleBg: 'bg-[#e0f2fe]',
+    cardBg: 'bg-white',
+    cardBorder: 'border-[#bae6fd]',
+
+    headingFont: 'font-serif',
+    titleColor: 'text-[#0c4a6e]',
+    sectionSubtitleColor: 'text-[#0284c7]',
+    dividerColor: 'bg-[#38bdf8]',
+
+    primaryBtn: 'bg-[#0369a1] text-white hover:bg-[#075985] shadow-lg shadow-[#0369a1]/25',
+    secondaryBtn: 'bg-[#e0f2fe] text-[#0c4a6e] hover:bg-[#bae6fd] border border-[#7dd3fc]',
+    badgeBg: 'bg-[#e0f2fe] border border-[#7dd3fc]',
+    badgeText: 'text-[#0369a1]',
+
+    showFloralDecor: false,
+    ornamentColor: 'text-[#0284c7]',
+
+    musicBtnBg: 'bg-white/95 text-[#0369a1] shadow-[#0369a1]/20',
+    musicBtnBorder: 'border-[#7dd3fc]',
+    musicBtnIcon: 'text-[#0284c7]',
+
+    coverOverlay: 'bg-[#0c4a6e]/55',
+    coverGreetingBox: 'bg-white/90 backdrop-blur-md border border-[#bae6fd] text-[#1e3a5f] shadow-2xl',
+    coverButton: 'bg-[#0369a1] text-white hover:bg-[#075985] font-serif font-semibold tracking-wide ring-2 ring-[#7dd3fc]/50 shadow-lg',
   },
 };

@@ -94,6 +94,33 @@ export const LandingPage: React.FC<LandingPageProps> = ({
       coverImg: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=700&q=80',
       palette: ['#0a0a0a', '#b0c4de', '#e0e7f0'],
     },
+    {
+      id: 'pastel-lavender',
+      title: 'Pastel Lavender',
+      description: 'Nuansa ungu lavender lembut dan lilac yang manis, romantis, dan menenangkan.',
+      tag: 'Romantis',
+      badgeBg: 'bg-purple-100 text-purple-800 border-purple-200',
+      coverImg: 'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=700&q=80',
+      palette: ['#f8f5fc', '#7c3aed', '#4c1d95'],
+    },
+    {
+      id: 'rustic-wood',
+      title: 'Rustic Wood',
+      description: 'Nuansa kayu hangat, terracotta, dan krem alami bergaya rustic outdoor yang intim.',
+      tag: 'Hangat',
+      badgeBg: 'bg-orange-100 text-orange-900 border-orange-200',
+      coverImg: 'https://images.unsplash.com/photo-1510076857177-7470076d4098?auto=format&fit=crop&w=700&q=80',
+      palette: ['#f4efe6', '#7c4728', '#3e2f23'],
+    },
+    {
+      id: 'ocean-breeze',
+      title: 'Ocean Breeze',
+      description: 'Nuansa biru laut dan pasir putih yang segar, elegan, dan penuh ketenangan.',
+      tag: 'Elegan',
+      badgeBg: 'bg-sky-100 text-sky-800 border-sky-200',
+      coverImg: 'https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&w=700&q=80',
+      palette: ['#f0f7fa', '#0369a1', '#0c4a6e'],
+    },
   ];
 
   return (
