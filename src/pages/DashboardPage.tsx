@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import {
   Heart, LogOut, Plus, ExternalLink, Edit3, Copy, Check,
   Users, MessageSquare, ChevronDown, ChevronUp, RefreshCw, Link2, Send,
-  CreditCard
+  CreditCard, Home
 } from 'lucide-react';
 import { apiRequest, removeAuthToken, getStoredUser } from '../lib/api';
 import { InvitationListItem, GuestWishItem } from '../types/api';
@@ -149,7 +149,12 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
       {/* Top Bar */}
       <header className="sticky top-0 z-30 bg-white border-b border-stone-200 px-4 sm:px-6 py-4">
         <div className="max-w-5xl mx-auto flex items-center justify-between">
-          <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={onNavigateLanding}
+            className="flex items-center gap-3 text-left cursor-pointer hover:opacity-80 transition-opacity"
+            title="Kembali ke Halaman Awal"
+          >
             <div className="w-9 h-9 rounded-full bg-gradient-to-tr from-gold-600 to-gold-400 flex items-center justify-center text-white shadow-md">
               <Heart className="w-5 h-5 fill-white" />
             </div>
@@ -157,8 +162,14 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
               <span className="font-serif font-bold text-stone-900 text-sm sm:text-base">GoUndangan</span>
               {user && <span className="text-[11px] text-stone-500 block -mt-0.5">Halo, {user.name}!</span>}
             </div>
-          </div>
+          </button>
           <div className="flex items-center gap-2">
+            <button onClick={onNavigateLanding}
+              className="px-3.5 py-2 bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-semibold rounded-full transition-colors cursor-pointer flex items-center gap-1.5"
+              title="Kembali ke Halaman Awal">
+              <Home className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">Beranda</span>
+            </button>
             <button onClick={onCreateNew}
               className="px-4 py-2 bg-gradient-to-r from-gold-600 to-gold-500 hover:from-gold-500 hover:to-gold-400 text-stone-950 text-xs font-semibold rounded-full shadow-md cursor-pointer flex items-center gap-1.5">
               <Plus className="w-3.5 h-3.5" /> Buat Baru
