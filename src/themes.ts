@@ -1,4 +1,4 @@
-export type ThemeType = 'minimalist' | 'floral' | 'dark-luxury' | 'royal-vintage' | 'batik-modern' | 'tropical-garden' | 'art-deco' | 'pastel-lavender' | 'rustic-wood' | 'ocean-breeze';
+export type ThemeType = 'minimalist' | 'floral' | 'dark-luxury' | 'royal-vintage' | 'batik-modern' | 'tropical-garden' | 'art-deco' | 'pastel-lavender' | 'rustic-wood' | 'ocean-breeze' | 'cherry-blossom' | 'emerald-royal';
 
 export interface ThemeConfig {
   id: ThemeType;
@@ -387,5 +387,73 @@ export const themes: Record<ThemeType, ThemeConfig> = {
     coverOverlay: 'bg-[#0c4a6e]/55',
     coverGreetingBox: 'bg-white/90 backdrop-blur-md border border-[#bae6fd] text-[#1e3a5f] shadow-2xl',
     coverButton: 'bg-[#0369a1] text-white hover:bg-[#075985] font-serif font-semibold tracking-wide ring-2 ring-[#7dd3fc]/50 shadow-lg',
+  },
+  'cherry-blossom': {
+    id: 'cherry-blossom',
+    name: 'Cherry Blossom',
+    pageBg: 'bg-[#fff5f7]',
+    containerBg: 'bg-[#fffafb]',
+    containerBorder: 'border-[#fbcfe8]/60',
+    bodyText: 'text-[#4a2033]',
+    mutedText: 'text-[#9d5c76]',
+    accentText: 'text-[#db2777]',
+    subtleBg: 'bg-[#fce7f3]',
+    cardBg: 'bg-white',
+    cardBorder: 'border-[#fbcfe8]',
+
+    headingFont: 'font-serif',
+    titleColor: 'text-[#831843]',
+    sectionSubtitleColor: 'text-[#db2777]',
+    dividerColor: 'bg-[#f472b6]',
+
+    primaryBtn: 'bg-[#db2777] text-white hover:bg-[#be185d] shadow-lg shadow-[#db2777]/25',
+    secondaryBtn: 'bg-[#fce7f3] text-[#9d174d] hover:bg-[#fbcfe8] border border-[#f9a8d4]',
+    badgeBg: 'bg-[#fce7f3] border border-[#f9a8d4]',
+    badgeText: 'text-[#9d174d]',
+
+    showFloralDecor: true,
+    ornamentColor: 'text-[#f472b6]',
+
+    musicBtnBg: 'bg-white/95 text-[#be185d] shadow-[#db2777]/20',
+    musicBtnBorder: 'border-[#f9a8d4]',
+    musicBtnIcon: 'text-[#db2777]',
+
+    coverOverlay: 'bg-[#500724]/50',
+    coverGreetingBox: 'bg-white/90 backdrop-blur-md border border-[#fbcfe8] text-[#4a2033] shadow-2xl',
+    coverButton: 'bg-[#db2777] text-white hover:bg-[#be185d] font-serif font-semibold tracking-wide ring-2 ring-[#f9a8d4]/50 shadow-lg',
+  },
+  'emerald-royal': {
+    id: 'emerald-royal',
+    name: 'Emerald Royal',
+    pageBg: 'bg-[#062419]',
+    containerBg: 'bg-[#0a3324]',
+    containerBorder: 'border-[#d4af37]/30',
+    bodyText: 'text-[#ecfdf5]',
+    mutedText: 'text-[#6ee7b7]',
+    accentText: 'text-[#fbbf24]',
+    subtleBg: 'bg-[#064e3b]',
+    cardBg: 'bg-[#083d2b]',
+    cardBorder: 'border-[#d4af37]/30',
+
+    headingFont: 'font-serif',
+    titleColor: 'text-[#fde68a]',
+    sectionSubtitleColor: 'text-[#34d399]',
+    dividerColor: 'bg-[#d4af37]',
+
+    primaryBtn: 'bg-[#d4af37] text-[#062419] hover:bg-[#eab308] shadow-lg shadow-[#d4af37]/30',
+    secondaryBtn: 'bg-[#064e3b] text-[#fde68a] hover:bg-[#047857] border border-[#d4af37]/40',
+    badgeBg: 'bg-[#064e3b] border border-[#d4af37]/40',
+    badgeText: 'text-[#fde68a]',
+
+    showFloralDecor: true,
+    ornamentColor: 'text-[#fbbf24]',
+
+    musicBtnBg: 'bg-[#064e3b]/95 text-[#fde68a] shadow-[#d4af37]/30',
+    musicBtnBorder: 'border-[#d4af37]',
+    musicBtnIcon: 'text-[#fbbf24]',
+
+    coverOverlay: 'bg-[#02140d]/75',
+    coverGreetingBox: 'bg-[#0a3324]/92 backdrop-blur-md border border-[#d4af37]/60 text-[#ecfdf5] shadow-2xl',
+    coverButton: 'bg-[#d4af37] text-[#062419] hover:bg-[#eab308] font-serif font-bold tracking-wide ring-2 ring-[#fde68a]/40 shadow-lg',
   },
 };

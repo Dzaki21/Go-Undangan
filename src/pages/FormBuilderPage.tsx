@@ -27,6 +27,8 @@ const fallbackTemplates: TemplateCatalogItem[] = [
   { id: '8', templateKey: 'pastel-lavender', name: 'Pastel Lavender', description: 'Nuansa ungu lavender lembut yang romantis.', thumbnailUrl: '' },
   { id: '9', templateKey: 'rustic-wood', name: 'Rustic Wood', description: 'Nuansa kayu hangat & krem alami bergaya rustic.', thumbnailUrl: '' },
   { id: '10', templateKey: 'ocean-breeze', name: 'Ocean Breeze', description: 'Nuansa biru laut dan pasir putih yang elegan.', thumbnailUrl: '' },
+  { id: '11', templateKey: 'cherry-blossom', name: 'Cherry Blossom', description: 'Nuansa merah muda sakura lembut yang romantis.', thumbnailUrl: '' },
+  { id: '12', templateKey: 'emerald-royal', name: 'Emerald Royal', description: 'Nuansa hijau zamrud dalam berpadu emas klasik.', thumbnailUrl: '' },
 ];
 
 // ─── STEP DEFINITIONS ───

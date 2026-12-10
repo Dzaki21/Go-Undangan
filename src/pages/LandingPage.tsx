@@ -121,6 +121,24 @@ export const LandingPage: React.FC<LandingPageProps> = ({
       coverImg: 'https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&w=700&q=80',
       palette: ['#f0f7fa', '#0369a1', '#0c4a6e'],
     },
+    {
+      id: 'cherry-blossom',
+      title: 'Cherry Blossom',
+      description: 'Nuansa merah muda sakura lembut dan putih salju yang manis dan romantis.',
+      tag: 'Sakura',
+      badgeBg: 'bg-pink-100 text-pink-800 border-pink-200',
+      coverImg: 'https://images.unsplash.com/photo-1522383225653-ed111181a951?auto=format&fit=crop&w=700&q=80',
+      palette: ['#fff5f7', '#db2777', '#831843'],
+    },
+    {
+      id: 'emerald-royal',
+      title: 'Emerald Royal',
+      description: 'Nuansa hijau zamrud dalam berpadu kilau emas klasik yang megah dan berkelas.',
+      tag: 'Mewah',
+      badgeBg: 'bg-emerald-900 text-amber-200 border-amber-500/40',
+      coverImg: 'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=700&q=80',
+      palette: ['#062419', '#d4af37', '#ecfdf5'],
+    },
   ];
 
   return (
