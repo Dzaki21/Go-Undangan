@@ -226,7 +226,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                         </p>
                       </div>
                       <div className="flex items-center gap-2 flex-shrink-0">
-                        {inv.paymentStatus !== 'approved' && (
+                        {inv.paymentStatus !== 'approved' ? (
                           <button
                             onClick={() => setPayingInvitation(inv)}
                             className="px-3 py-1.5 bg-gradient-to-r from-gold-600 to-gold-500 hover:from-gold-500 hover:to-gold-400 text-stone-950 text-xs font-semibold rounded-lg shadow-sm cursor-pointer flex items-center gap-1.5"
@@ -234,7 +234,14 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                             <CreditCard className="w-3.5 h-3.5" />
                             {inv.paymentStatus === 'pending_approval' ? 'Cek Status Bayar' : 'Bayar Sekarang'}
                           </button>
-                        )}
+                        ) : inv.deployStatus !== 'ready' && onDeployInvitation ? (
+                          <button
+                            onClick={() => onDeployInvitation(inv.id)}
+                            className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-lg shadow-sm cursor-pointer flex items-center gap-1.5"
+                          >
+                            <span>🚀 Publish & Generate</span>
+                          </button>
+                        ) : null}
                         <button onClick={() => onEditInvitation(inv.id)}
                           className="p-2 text-stone-500 hover:text-gold-700 cursor-pointer" title="Edit"><Edit3 className="w-4 h-4" /></button>
                         {inv.deploymentUrl && (
