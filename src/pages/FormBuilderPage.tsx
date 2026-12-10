@@ -321,8 +321,8 @@ export const FormBuilderPage: React.FC<FormBuilderPageProps> = ({
       setShowUploadModal(false);
       setPendingUploadFile(null);
       alert('File musik MP3 kustom berhasil dipasang!');
-    } catch {
-      alert('Gagal upload file audio. Pastikan file valid.');
+    } catch (err: any) {
+      alert(err?.message || 'Gagal upload file audio. Pastikan file valid.');
     } finally {
       setUploadingAudio(false);
     }
@@ -394,36 +394,40 @@ export const FormBuilderPage: React.FC<FormBuilderPageProps> = ({
               </div>
             </SectionCard>
 
-            <SectionCard title="Pilihan Tema Desain" subtitle="Daftar tema aktif dari katalog sistem">
+            <SectionCard title="Tema Desain Digunakan" subtitle="Tema yang sedang diterapkan pada undangan Anda">
               {loadingPresets ? (
-                <div className="p-4 text-center text-xs text-stone-400">Memuat katalog tema...</div>
-              ) : (
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                  {templateCatalogs.map(t => (
-                    <button
-                      key={t.templateKey}
-                      type="button"
-                      onClick={() => updateForm({ templateKey: t.templateKey })}
-                      className={`rounded-xl border-2 p-3 text-center transition-all cursor-pointer ${
-                        form.templateKey === t.templateKey
-                          ? 'border-gold-500 bg-gold-50 shadow-md'
-                          : 'border-stone-200 hover:border-stone-300 bg-white'
-                      }`}
-                    >
-                      <div className={`w-8 h-8 rounded-full mx-auto mb-2 border ${
-                        t.templateKey === 'minimalist'
-                          ? 'bg-amber-50 border-stone-300'
-                          : t.templateKey === 'floral'
-                          ? 'bg-emerald-100 border-emerald-400'
-                          : 'bg-stone-900 border-gold-400'
-                      }`} />
-                      <span className="text-xs font-semibold text-stone-800 block">{t.name}</span>
-                      <p className="text-[10px] text-stone-500 mt-0.5 line-clamp-1">{t.description}</p>
-                      {form.templateKey === t.templateKey && <Check className="w-4 h-4 text-gold-600 mx-auto mt-1" />}
-                    </button>
-                  ))}
-                </div>
-              )}
+                <div className="p-4 text-center text-xs text-stone-400">Memuat tema...</div>
+              ) : (() => {
+                const activeTemplate =
+                  templateCatalogs.find(t => t.templateKey === form.templateKey) ||
+                  fallbackTemplates.find(t => t.templateKey === form.templateKey) || {
+                    id: form.templateKey,
+                    templateKey: form.templateKey,
+                    name: form.templateKey,
+                    description: 'Tema undangan pilihan Anda.',
+                    thumbnailUrl: '',
+                  };
+
+                return (
+                  <div className="rounded-xl border-2 border-gold-500 bg-gold-50 p-4 flex items-center gap-4 shadow-sm">
+                    <div className={`w-10 h-10 rounded-full flex-shrink-0 border ${
+                      activeTemplate.templateKey === 'minimalist'
+                        ? 'bg-amber-50 border-stone-300'
+                        : activeTemplate.templateKey === 'floral'
+                        ? 'bg-emerald-100 border-emerald-400'
+                        : 'bg-stone-900 border-gold-400'
+                    }`} />
+                    <div className="flex-1 min-w-0">
+                      <span className="text-sm font-bold text-stone-900 block">{activeTemplate.name}</span>
+                      <p className="text-xs text-stone-600 mt-0.5">{activeTemplate.description}</p>
+                    </div>
+                    <div className="flex items-center gap-1 text-xs font-semibold text-gold-700 bg-white px-3 py-1 rounded-full border border-gold-200 flex-shrink-0">
+                      <Check className="w-3.5 h-3.5" />
+                      <span>Aktif</span>
+                    </div>
+                  </div>
+                );
+              })()}
             </SectionCard>
 
             <SectionCard title="Musik Latar" subtitle="Pilih lagu preset dari katalog atau upload file .mp3 kustom">
