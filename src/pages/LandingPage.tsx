@@ -67,6 +67,33 @@ export const LandingPage: React.FC<LandingPageProps> = ({
       coverImg: 'https://images.unsplash.com/photo-1544077960-604201fe74bc?auto=format&fit=crop&w=700&q=80',
       palette: ['#540c17', '#b88e63', '#f4efe8'],
     },
+    {
+      id: 'batik-modern',
+      title: 'Batik Modern',
+      description: 'Inspirasi motif batik Indonesia yang dimodernkan dengan palet warna earthy dan aksent kulti emas.',
+      tag: 'Tradisional',
+      badgeBg: 'bg-amber-100 text-amber-800 border-amber-200',
+      coverImg: 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=700&q=80',
+      palette: ['#1a140d', '#c49a46', '#e8d5c6'],
+    },
+    {
+      id: 'tropical-garden',
+      title: 'Tropical Garden',
+      description: 'Nuansa hijau tropis dan biru laut yang menyegarkan, dengan ornamen alami yang dinamika.',
+      tag: 'Fresh',
+      badgeBg: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+      coverImg: 'https://images.unsplash.com/photo-1469371670807-013ccf25f16a?auto=format&fit=crop&w=700&q=80',
+      palette: ['#0f2027', '#e9c46a', '#d8f3ff'],
+    },
+    {
+      id: 'art-deco',
+      title: 'Art Deco Glamour',
+      description: 'Gaya art deco klasik dengan geometri menghasilkan kesan mewah dan Sophisticated.',
+      tag: 'Luxury',
+      badgeBg: 'bg-slate-200 text-slate-800 border-slate-400',
+      coverImg: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=700&q=80',
+      palette: ['#0a0a0a', '#b0c4de', '#e0e7f0'],
+    },
   ];
 
   return (
