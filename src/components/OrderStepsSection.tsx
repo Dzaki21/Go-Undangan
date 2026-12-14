@@ -42,7 +42,7 @@ export const OrderStepsSection: React.FC<OrderStepsSectionProps> = ({ onNavigate
   return (
     <section
       id="cara-order"
-      className="relative overflow-hidden bg-gradient-to-b from-emerald-950 via-emerald-900 to-emerald-950 px-6 py-20 sm:py-24 scroll-mt-24 text-white"
+      className="relative overflow-hidden bg-emerald-950 border-t border-emerald-800/70 px-6 py-20 sm:py-24 scroll-mt-24 text-white"
     >
       {/* Ambient background */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
