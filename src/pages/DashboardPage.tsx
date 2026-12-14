@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import {
-  Heart, LogOut, Plus, ExternalLink, Edit3, Copy, Check,
+  LogOut, Plus, ExternalLink, Edit3, Copy, Check,
   Users, MessageSquare, ChevronDown, ChevronUp, RefreshCw, Link2, Send,
   CreditCard, Home
 } from 'lucide-react';
@@ -8,6 +8,7 @@ import { apiRequest, removeAuthToken, getStoredUser } from '../lib/api';
 import { InvitationListItem, GuestWishItem } from '../types/api';
 import { PaymentModal } from '../components/PaymentModal';
 import { LogoutConfirmModal } from '../components/LogoutConfirmModal';
+import { BrandLogo } from '../components/BrandLogo';
 
 interface DashboardPageProps {
   onNavigateLanding: () => void;
@@ -152,16 +153,10 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
           <button
             type="button"
             onClick={onNavigateLanding}
-            className="flex items-center gap-3 text-left cursor-pointer hover:opacity-80 transition-opacity"
+            className="text-left cursor-pointer hover:opacity-85 transition-opacity"
             title="Kembali ke Halaman Awal"
           >
-            <div className="w-9 h-9 rounded-full bg-gradient-to-tr from-gold-600 to-gold-400 flex items-center justify-center text-white shadow-md">
-              <Heart className="w-5 h-5 fill-white" />
-            </div>
-            <div>
-              <span className="font-serif font-bold text-stone-900 text-sm sm:text-base">GoUndangan</span>
-              {user && <span className="text-[11px] text-stone-500 block -mt-0.5">Halo, {user.name}!</span>}
-            </div>
+            <BrandLogo variant="light" subtitle={user ? `Halo, ${user.name}!` : 'Dashboard'} />
           </button>
           <div className="flex items-center gap-2">
             <button onClick={onNavigateLanding}

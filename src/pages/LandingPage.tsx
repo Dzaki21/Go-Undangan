@@ -1,9 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import { Sparkles, Heart, ArrowRight, ShieldCheck, Zap, Globe, Music, Smartphone, Eye, LogOut } from 'lucide-react';
+import { Sparkles, ArrowRight, ShieldCheck, Zap, Globe, Music, Smartphone, Eye, LogOut } from 'lucide-react';
 import { ThemeType } from '../themes';
 import { TemplatePreviewModal } from '../components/TemplatePreviewModal';
 import { LogoutConfirmModal } from '../components/LogoutConfirmModal';
 import { OrderStepsSection } from '../components/OrderStepsSection';
+import { BrandLogo } from '../components/BrandLogo';
 import { apiRequest } from '../lib/api';
 import { MasterPresetsResponse } from '../types/api';
 
@@ -162,15 +163,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
       {/* Navbar */}
       <header className="sticky top-0 z-40 bg-emerald-950/95 backdrop-blur-md border-b border-emerald-800/70 px-6 py-4">
         <div className="max-w-6xl mx-auto flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <div className="w-9 h-9 rounded-full bg-gradient-to-tr from-gold-600 to-gold-400 flex items-center justify-center text-emerald-950 shadow-md">
-              <Heart className="w-5 h-5 fill-emerald-950" />
-            </div>
-            <div>
-              <span className="font-serif font-bold text-lg text-white tracking-tight">GoUndangan</span>
-              <span className="text-[10px] block text-emerald-300/80 -mt-1 font-medium">Auto-Deploy Platform</span>
-            </div>
-          </div>
+          <BrandLogo variant="dark" subtitle="Auto-Deploy Platform" />
 
           <div className="flex items-center gap-3">
             <a
