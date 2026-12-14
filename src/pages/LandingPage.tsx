@@ -3,6 +3,7 @@ import { Sparkles, Heart, ArrowRight, ShieldCheck, Zap, Globe, Music, Smartphone
 import { ThemeType } from '../themes';
 import { TemplatePreviewModal } from '../components/TemplatePreviewModal';
 import { LogoutConfirmModal } from '../components/LogoutConfirmModal';
+import { OrderStepsSection } from '../components/OrderStepsSection';
 
 interface LandingPageProps {
   onSelectTemplate: (template: ThemeType) => void;
@@ -144,31 +145,37 @@ export const LandingPage: React.FC<LandingPageProps> = ({
   return (
     <div className="min-h-screen bg-stone-50 text-stone-800 flex flex-col font-sans">
       {/* Navbar */}
-      <header className="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-stone-200/60 px-6 py-4">
+      <header className="sticky top-0 z-40 bg-emerald-950/95 backdrop-blur-md border-b border-emerald-800/70 px-6 py-4">
         <div className="max-w-6xl mx-auto flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <div className="w-9 h-9 rounded-full bg-gradient-to-tr from-gold-600 to-gold-400 flex items-center justify-center text-white shadow-md">
-              <Heart className="w-5 h-5 fill-white" />
+            <div className="w-9 h-9 rounded-full bg-gradient-to-tr from-gold-600 to-gold-400 flex items-center justify-center text-emerald-950 shadow-md">
+              <Heart className="w-5 h-5 fill-emerald-950" />
             </div>
             <div>
-              <span className="font-serif font-bold text-lg text-stone-900 tracking-tight">GoUndangan</span>
-              <span className="text-[10px] block text-stone-400 -mt-1 font-medium">Auto-Deploy Platform</span>
+              <span className="font-serif font-bold text-lg text-white tracking-tight">GoUndangan</span>
+              <span className="text-[10px] block text-emerald-300/80 -mt-1 font-medium">Auto-Deploy Platform</span>
             </div>
           </div>
 
           <div className="flex items-center gap-3">
+            <a
+              href="#cara-order"
+              className="hidden md:inline-flex px-3 py-2 text-emerald-100/90 hover:text-white text-xs sm:text-sm font-medium transition-colors"
+            >
+              Cara order
+            </a>
             {isLoggedIn ? (
               <div className="flex items-center gap-2">
                 <button
                   onClick={onNavigateDashboard}
-                  className="px-5 py-2 bg-stone-900 hover:bg-stone-800 text-white text-xs sm:text-sm font-medium rounded-full transition-all shadow-sm cursor-pointer"
+                  className="px-5 py-2 bg-gold-500 hover:bg-gold-400 text-emerald-950 text-xs sm:text-sm font-semibold rounded-full transition-all shadow-sm cursor-pointer"
                 >
                   Buka Dashboard
                 </button>
                 {onLogout && (
                   <button
                     onClick={() => setShowLogoutModal(true)}
-                    className="p-2 text-stone-500 hover:text-rose-600 rounded-full hover:bg-rose-50 transition-colors cursor-pointer"
+                    className="p-2 text-emerald-200 hover:text-rose-300 rounded-full hover:bg-emerald-900 transition-colors cursor-pointer"
                     title="Logout"
                   >
                     <LogOut className="w-4 h-4" />
@@ -179,13 +186,13 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               <>
                 <button
                   onClick={onNavigateLogin}
-                  className="px-4 py-2 text-stone-700 hover:text-stone-900 text-xs sm:text-sm font-medium transition-colors cursor-pointer"
+                  className="px-4 py-2 text-emerald-100 hover:text-white text-xs sm:text-sm font-medium transition-colors cursor-pointer"
                 >
                   Masuk
                 </button>
                 <button
                   onClick={onNavigateLogin}
-                  className="px-5 py-2 bg-gold-600 hover:bg-gold-500 text-stone-950 text-xs sm:text-sm font-semibold rounded-full transition-all shadow-md cursor-pointer"
+                  className="px-5 py-2 bg-gold-500 hover:bg-gold-400 text-emerald-950 text-xs sm:text-sm font-semibold rounded-full transition-all shadow-md cursor-pointer"
                 >
                   Daftar Gratis
                 </button>
@@ -196,29 +203,29 @@ export const LandingPage: React.FC<LandingPageProps> = ({
       </header>
 
       {/* Hero Section */}
-      <section className="relative pt-16 pb-20 px-6 overflow-hidden">
+      <section className="relative pt-16 pb-20 px-6 overflow-hidden bg-gradient-to-b from-emerald-950 via-emerald-900 to-emerald-950 text-white">
         <div className="max-w-4xl mx-auto text-center space-y-6">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold-50 border border-gold-200 text-gold-800 text-xs font-semibold uppercase tracking-wider animate-fade-in">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-900/90 border border-emerald-700/80 text-gold-300 text-xs font-semibold uppercase tracking-wider animate-fade-in">
             <Sparkles className="w-3.5 h-3.5" />
             <span>Platform Undangan Digital Instan & Modern</span>
           </div>
 
-          <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl font-bold text-stone-900 tracking-tight leading-tight">
+          <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl font-bold text-white tracking-tight leading-tight">
             Buat Undangan Pernikahan Elegan, <br className="hidden sm:inline" />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-gold-600 via-gold-500 to-amber-700">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-gold-300 via-gold-400 to-amber-200">
               Langsung Jadi & Siap Sebar
             </span>
           </h1>
 
-          <p className="text-stone-600 text-sm sm:text-base max-w-2xl mx-auto font-light leading-relaxed">
+          <p className="text-emerald-100/85 text-sm sm:text-base max-w-2xl mx-auto font-light leading-relaxed">
             Pilih tema favorit Anda, lengkapi profil mempelai dan detail acara, lalu dapatkan domain resmi 
-            <span className="font-mono text-gold-700 font-medium"> .vercel.app</span> otomatis hanya dengan satu kali klik.
+            <span className="font-mono text-gold-300 font-medium"> .vercel.app</span> otomatis hanya dengan satu kali klik.
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
             <a
               href="#katalog"
-              className="w-full sm:w-auto px-8 py-3.5 bg-gradient-to-r from-gold-600 to-gold-500 hover:from-gold-500 hover:to-gold-400 text-stone-950 font-semibold text-sm sm:text-base rounded-full shadow-lg shadow-gold-500/20 transition-all flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full sm:w-auto px-8 py-3.5 bg-gradient-to-r from-gold-500 to-gold-400 hover:from-gold-400 hover:to-gold-300 text-emerald-950 font-semibold text-sm sm:text-base rounded-full shadow-lg shadow-black/25 transition-all flex items-center justify-center gap-2 cursor-pointer"
             >
               <span>Pilih Template Sekarang</span>
               <ArrowRight className="w-4 h-4" />
@@ -226,7 +233,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             {isLoggedIn && (
               <button
                 onClick={onNavigateDashboard}
-                className="w-full sm:w-auto px-7 py-3.5 bg-white hover:bg-stone-100 text-stone-800 border border-stone-200 text-sm font-medium rounded-full transition-all cursor-pointer shadow-sm"
+                className="w-full sm:w-auto px-7 py-3.5 bg-emerald-900/80 hover:bg-emerald-800 text-white border border-emerald-700 text-sm font-medium rounded-full transition-all cursor-pointer shadow-sm"
               >
                 Kelola Undangan Saya
               </button>
@@ -235,16 +242,16 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         </div>
 
         {/* Feature Highlights Grid */}
-        <div className="max-w-5xl mx-auto grid grid-cols-2 sm:grid-cols-4 gap-4 mt-16 pt-8 border-t border-stone-200/60 text-center">
+        <div className="max-w-5xl mx-auto grid grid-cols-2 sm:grid-cols-4 gap-4 mt-16 pt-8 border-t border-emerald-800/70 text-center">
           <div className="p-4 space-y-1">
-            <Globe className="w-5 h-5 text-gold-600 mx-auto mb-2" />
-            <h4 className="text-xs sm:text-sm font-bold text-stone-800">Domain Vercel Gratis</h4>
-            <p className="text-[11px] text-stone-500">Auto-deployment otomatis ke cloud</p>
+            <Globe className="w-5 h-5 text-gold-400 mx-auto mb-2" />
+            <h4 className="text-xs sm:text-sm font-bold text-white">Domain Vercel Gratis</h4>
+            <p className="text-[11px] text-emerald-200/80">Auto-deployment otomatis ke cloud</p>
           </div>
           <div className="p-4 space-y-1">
-            <Music className="w-5 h-5 text-gold-600 mx-auto mb-2" />
-            <h4 className="text-xs sm:text-sm font-bold text-stone-800">Autoplay Background Music</h4>
-            <p className="text-[11px] text-stone-500">Floating audio player berputar</p>
+            <Music className="w-5 h-5 text-gold-400 mx-auto mb-2" />
+            <h4 className="text-xs sm:text-sm font-bold text-white">Autoplay Background Music</h4>
+            <p className="text-[11px] text-emerald-200/80">Floating audio player berputar</p>
           </div>
           <div className="p-4 space-y-1">
             <Smartphone className="w-5 h-5 text-gold-600 mx-auto mb-2" />
@@ -311,7 +318,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                     <button
                       type="button"
                       onClick={() => onSelectTemplate(card.id)}
-                      className="w-full py-2.5 px-4 bg-stone-900 hover:bg-gold-700 text-white text-xs sm:text-sm font-semibold rounded-full transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-sm"
+                      className="w-full py-2.5 px-4 bg-emerald-900 hover:bg-emerald-800 text-white text-xs sm:text-sm font-semibold rounded-full transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-sm"
                     >
                       <Zap className="w-4 h-4 text-gold-400" />
                       <span>Gunakan Template</span>
@@ -332,10 +339,13 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         </div>
       </section>
 
+      {/* Order Steps Section */}
+      <OrderStepsSection onNavigateLogin={onNavigateLogin} />
+
       {/* Footer */}
-      <footer className="mt-auto bg-stone-900 text-stone-400 py-10 px-6 text-center text-xs">
+      <footer className="mt-auto bg-emerald-950 text-emerald-200/80 border-t border-emerald-900 py-10 px-6 text-center text-xs">
         <div className="max-w-4xl mx-auto space-y-4">
-          <p className="font-serif italic text-sm text-stone-300">
+          <p className="font-serif italic text-sm text-emerald-100">
             "Momen istimewa Anda pantas dirayakan dengan keindahan yang abadi."
           </p>
           <p>© {new Date().getFullYear()} GoUndangan Platform. Powered by React, Vite, Tailwind CSS, & Vercel API.</p>
