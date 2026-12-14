@@ -262,14 +262,14 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             <p className="text-[11px] text-emerald-200/80">Floating audio player berputar</p>
           </div>
           <div className="p-4 space-y-1">
-            <Smartphone className="w-5 h-5 text-gold-600 mx-auto mb-2" />
-            <h4 className="text-xs sm:text-sm font-bold text-stone-800">Nama Tamu Otomatis</h4>
-            <p className="text-[11px] text-stone-500">Generator link URL khusus WhatsApp</p>
+            <Smartphone className="w-5 h-5 text-gold-400 mx-auto mb-2" />
+            <h4 className="text-xs sm:text-sm font-bold text-white">Nama Tamu Otomatis</h4>
+            <p className="text-[11px] text-emerald-200/80">Generator link URL khusus WhatsApp</p>
           </div>
           <div className="p-4 space-y-1">
-            <ShieldCheck className="w-5 h-5 text-gold-600 mx-auto mb-2" />
-            <h4 className="text-xs sm:text-sm font-bold text-stone-800">RSVP & Amplop Digital</h4>
-            <p className="text-[11px] text-stone-500">Salin rekening & ucapan doa real-time</p>
+            <ShieldCheck className="w-5 h-5 text-gold-400 mx-auto mb-2" />
+            <h4 className="text-xs sm:text-sm font-bold text-white">RSVP & Amplop Digital</h4>
+            <p className="text-[11px] text-emerald-200/80">Salin rekening & ucapan doa real-time</p>
           </div>
         </div>
       </section>
