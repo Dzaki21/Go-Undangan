@@ -275,17 +275,17 @@ export const LandingPage: React.FC<LandingPageProps> = ({
       </section>
 
       {/* Catalog Section */}
-      <section id="katalog" className="py-16 px-6 bg-stone-100/70 border-t border-stone-200">
+      <section id="katalog" className="py-16 px-6 bg-emerald-950 border-t border-emerald-800/70">
         <div className="max-w-6xl mx-auto space-y-12">
           <div className="text-center space-y-3">
-            <span className="text-xs uppercase tracking-widest text-gold-600 font-semibold">
+            <span className="text-xs uppercase tracking-widest text-gold-400 font-semibold">
               Koleksi Desain Eksklusif
             </span>
-            <h2 className="font-serif text-3xl sm:text-4xl text-stone-900">
+            <h2 className="font-serif text-3xl sm:text-4xl text-white">
               Pilih Tema Sesuai Karakter Cinta Anda
             </h2>
             <div className="w-16 h-0.5 bg-gold-400 mx-auto" />
-            <p className="text-stone-500 text-xs sm:text-sm max-w-lg mx-auto">
+            <p className="text-emerald-200/80 text-xs sm:text-sm max-w-lg mx-auto">
               Semua tema telah dirancang responsif *mobile-first* dengan 8 bagian konten lengkap.
             </p>
           </div>
