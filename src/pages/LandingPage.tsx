@@ -1,9 +1,11 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Sparkles, Heart, ArrowRight, ShieldCheck, Zap, Globe, Music, Smartphone, Eye, LogOut } from 'lucide-react';
 import { ThemeType } from '../themes';
 import { TemplatePreviewModal } from '../components/TemplatePreviewModal';
 import { LogoutConfirmModal } from '../components/LogoutConfirmModal';
 import { OrderStepsSection } from '../components/OrderStepsSection';
+import { apiRequest } from '../lib/api';
+import { MasterPresetsResponse } from '../types/api';
 
 interface LandingPageProps {
   onSelectTemplate: (template: ThemeType) => void;
@@ -22,6 +24,19 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 }) => {
   const [previewTheme, setPreviewTheme] = useState<ThemeType | null>(null);
   const [showLogoutModal, setShowLogoutModal] = useState(false);
+  const [activeTemplateKeys, setActiveTemplateKeys] = useState<string[] | null>(null);
+
+  useEffect(() => {
+    apiRequest<MasterPresetsResponse>('/api/master/presets')
+      .then((res) => {
+        if (res.data?.templates) {
+          setActiveTemplateKeys(res.data.templates.map((t) => t.templateKey));
+        }
+      })
+      .catch(() => {
+        // Fallback: tampilkan semua template jika backend offline
+      });
+  }, []);
 
   const templateCards: {
     id: ThemeType;
@@ -283,7 +298,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {templateCards.map((card) => (
+            {(activeTemplateKeys
+              ? templateCards.filter((card) => activeTemplateKeys.includes(card.id))
+              : templateCards
+            ).map((card) => (
               <div
                 key={card.id}
                 className="bg-white rounded-3xl overflow-hidden border border-stone-200/80 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between group"
