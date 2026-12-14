@@ -37,6 +37,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
   const [payingInvitation, setPayingInvitation] = useState<InvitationListItem | null>(null);
   const [showLogoutModal, setShowLogoutModal] = useState(false);
   const [showPaymentSuccessPopup, setShowPaymentSuccessPopup] = useState(false);
+  const [deletedNotices, setDeletedNotices] = useState<string[]>([]);
 
   useEffect(() => {
     fetchInvitations();
@@ -46,7 +47,30 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
     setLoading(true);
     try {
       const res = await apiRequest('/api/invitations');
-      setInvitations(res.data || []);
+      const currentList: InvitationListItem[] = res.data || [];
+      setInvitations(currentList);
+
+      // Deteksi jika ada undangan/domain user sebelumnya yang dihapus oleh Admin
+      if (user?.id) {
+        const storageKey = `goundangan_known_invs_${user.id}`;
+        try {
+          const prevRaw = localStorage.getItem(storageKey);
+          if (prevRaw) {
+            const prevList: { id: string; slug: string }[] = JSON.parse(prevRaw);
+            const currentIds = new Set(currentList.map(i => i.id));
+            const removedSlugs = prevList
+              .filter(p => !currentIds.has(p.id))
+              .map(p => p.slug);
+            if (removedSlugs.length > 0) {
+              setDeletedNotices(prev => Array.from(new Set([...prev, ...removedSlugs])));
+            }
+          }
+          localStorage.setItem(
+            storageKey,
+            JSON.stringify(currentList.map(i => ({ id: i.id, slug: i.slug })))
+          );
+        } catch {}
+      }
     } catch (err) {
       console.error(err);
     } finally {
@@ -182,6 +206,30 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
       </header>
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+        {deletedNotices.length > 0 && (
+          <div className="bg-rose-50 border border-rose-200 rounded-2xl p-4 flex items-start justify-between gap-4 shadow-sm animate-fade-in">
+            <div className="space-y-1">
+              <p className="text-sm font-bold text-rose-900">
+                Pemberitahuan Penghapusan Domain &amp; Undangan
+              </p>
+              <p className="text-xs text-rose-700 leading-relaxed">
+                Undangan / domain berikut telah dihapus oleh Admin:{' '}
+                <span className="font-mono font-bold">
+                  {deletedNotices.map(s => `/${s}`).join(', ')}
+                </span>
+                . Hubungi Admin jika Anda memerlukan informasi lebih lanjut.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setDeletedNotices([])}
+              className="px-3 py-1.5 bg-white hover:bg-rose-100 text-rose-700 text-xs font-semibold rounded-lg border border-rose-200 cursor-pointer flex-shrink-0"
+            >
+              Tutup
+            </button>
+          </div>
+        )}
+
         <div>
           <h1 className="font-serif text-2xl sm:text-3xl font-bold text-stone-900">Dashboard Undangan</h1>
           <p className="text-xs sm:text-sm text-stone-500 mt-1">Kelola, pantau RSVP, dan sebarkan undangan digital Anda.</p>
