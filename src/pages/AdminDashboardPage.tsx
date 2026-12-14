@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import {
   Users, Layers, Music, Globe, CheckCircle2, AlertCircle, Clock,
-  Play, Pause, Trash2, Plus, Upload, ExternalLink, LogOut, Heart
+  Play, Pause, Trash2, Plus, Upload, ExternalLink, LogOut, Heart, Loader2
 } from 'lucide-react';
 import { apiRequest, uploadMedia } from '../lib/api';
 import { useAuth } from '../context/AuthContext';
@@ -30,6 +30,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
   // Invitations state
   const [allInvitations, setAllInvitations] = useState<InvitationListItem[]>([]);
   const [loadingInvitations, setLoadingInvitations] = useState(false);
+  const [processingId, setProcessingId] = useState<string | null>(null);
 
   // Preset songs state
   const [songs, setSongs] = useState<PresetSongItem[]>([]);
@@ -70,42 +71,47 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
     }
   };
 
-  const fetchInvitations = async () => {
-    setLoadingInvitations(true);
+  const fetchInvitations = async (silent = false) => {
+    if (!silent) setLoadingInvitations(true);
     try {
       const res = await apiRequest<{ success: boolean; data: InvitationListItem[] }>('/api/admin/invitations');
       if (res.data) setAllInvitations(res.data);
     } catch (err) {
       console.error(err);
     } finally {
-      setLoadingInvitations(false);
+      if (!silent) setLoadingInvitations(false);
     }
   };
 
   const handleUpdatePaymentStatus = async (invitationId: string, status: 'approved' | 'rejected' | 'unpaid') => {
+    setProcessingId(invitationId);
     try {
       await apiRequest(`/api/admin/invitations/${invitationId}/payment-status`, {
         method: 'PATCH',
         body: JSON.stringify({ status }),
       });
-      fetchInvitations();
+      await fetchInvitations(true);
       fetchStats();
     } catch (err: any) {
       alert(err.message || 'Gagal mengubah status pembayaran');
+    } finally {
+      setProcessingId(null);
     }
   };
 
   // Set masa aktif / durasi deployment undangan
   const handleUpdateDuration = async (invitationId: string, durationDays: number | null) => {
+    setProcessingId(invitationId);
     try {
-      const res = await apiRequest<{ success: boolean; message: string }>(`/api/admin/invitations/${invitationId}/duration`, {
+      await apiRequest<{ success: boolean; message: string }>(`/api/admin/invitations/${invitationId}/duration`, {
         method: 'PATCH',
         body: JSON.stringify({ durationDays }),
       });
-      alert(res.message || 'Masa aktif berhasil diperbarui!');
-      fetchInvitations();
+      await fetchInvitations(true);
     } catch (err: any) {
       alert(err.message || 'Gagal mengatur masa aktif undangan');
+    } finally {
+      setProcessingId(null);
     }
   };
 
@@ -118,15 +124,17 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
 
     if (!confirm(warningText)) return;
 
+    setProcessingId(invitation.id);
     try {
-      const res = await apiRequest<{ success: boolean; message: string }>(`/api/admin/invitations/${invitation.id}`, {
+      await apiRequest<{ success: boolean; message: string }>(`/api/admin/invitations/${invitation.id}`, {
         method: 'DELETE',
       });
-      alert(res.message || 'Undangan dan deployment berhasil dihapus!');
-      fetchInvitations();
+      await fetchInvitations(true);
       fetchStats();
     } catch (err: any) {
       alert(err.message || 'Gagal menghapus undangan');
+    } finally {
+      setProcessingId(null);
     }
   };
 
@@ -434,13 +442,19 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                       <div className="flex items-center gap-2 flex-shrink-0">
                         <button
                           onClick={() => handleUpdatePaymentStatus(pendingInv.id, 'approved')}
-                          className="px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-semibold transition-colors cursor-pointer shadow-sm"
+                          disabled={processingId === pendingInv.id}
+                          className="px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white rounded-lg text-xs font-semibold transition-colors cursor-pointer shadow-sm flex items-center gap-1.5"
                         >
-                          ✓ Approve Undangan
+                          {processingId === pendingInv.id ? (
+                            <><Loader2 className="w-3.5 h-3.5 animate-spin" /> Memproses...</>
+                          ) : (
+                            '✓ Approve Undangan'
+                          )}
                         </button>
                         <button
                           onClick={() => handleUpdatePaymentStatus(pendingInv.id, 'rejected')}
-                          className="px-3 py-1.5 bg-rose-100 hover:bg-rose-200 text-rose-700 rounded-lg text-xs font-semibold transition-colors cursor-pointer"
+                          disabled={processingId === pendingInv.id}
+                          className="px-3 py-1.5 bg-rose-100 hover:bg-rose-200 disabled:opacity-50 text-rose-700 rounded-lg text-xs font-semibold transition-colors cursor-pointer"
                         >
                           Tolak
                         </button>
