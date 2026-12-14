@@ -707,6 +707,11 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                                   ? '❌ Ditolak'
                                   : 'Belum Bayar'}
                               </span>
+                              {inv.paymentAmount && (
+                                <p className="text-[11px] font-semibold text-stone-700 mt-1">
+                                  Rp {inv.paymentAmount.toLocaleString('id-ID')}
+                                </p>
+                              )}
                             </td>
                             <td className="px-4 py-3">
                               {inv.paymentProofUrl ? (

@@ -13,6 +13,12 @@ interface PaymentModalProps {
   onStartDeploy: () => void;
 }
 
+const PAYMENT_PACKAGES = [
+  { id: '1w', label: '1 Minggu', days: 7, price: 120000, priceFormatted: 'Rp 120.000' },
+  { id: '2w', label: '2 Minggu', days: 14, price: 150000, priceFormatted: 'Rp 150.000' },
+  { id: '1m', label: '1 Bulan', days: 30, price: 200000, priceFormatted: 'Rp 200.000' },
+] as const;
+
 export const PaymentModal: React.FC<PaymentModalProps> = ({
   invitationId,
   slug,
@@ -22,6 +28,8 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
   onSuccessSubmitted,
   onStartDeploy,
 }) => {
+  const [selectedPkgId, setSelectedPkgId] = useState<string>('1m');
+  const selectedPkg = PAYMENT_PACKAGES.find(p => p.id === selectedPkgId) || PAYMENT_PACKAGES[2];
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(paymentProofUrl || null);
   const [uploading, setUploading] = useState(false);
@@ -50,7 +58,11 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
 
       const res = await apiRequest(`/api/invitations/${invitationId}/submit-payment`, {
         method: 'POST',
-        body: JSON.stringify({ paymentProofUrl: finalUrl }),
+        body: JSON.stringify({
+          paymentProofUrl: finalUrl,
+          paymentAmount: selectedPkg.price,
+          durationDays: selectedPkg.days,
+        }),
       });
 
       if (!res.success) {
@@ -144,9 +156,33 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
         {/* Bank & Payment Info Box */}
         {paymentStatus !== 'approved' && (
           <div className="bg-stone-50 border border-stone-200 rounded-2xl p-4 space-y-3">
-            <div className="flex justify-between items-center pb-2 border-b border-stone-200">
-              <span className="text-xs text-stone-500 font-medium">Biaya Aktivasi Undangan</span>
-              <span className="text-base font-bold text-stone-900">Rp 99.000 <span className="text-[10px] text-stone-400 font-normal">/ selamanya</span></span>
+            {/* Pilihan Paket Masa Aktif */}
+            <div className="space-y-2">
+              <span className="text-xs text-stone-700 font-semibold block">Pilih Paket Masa Aktif:</span>
+              <div className="grid grid-cols-3 gap-2">
+                {PAYMENT_PACKAGES.map(pkg => (
+                  <button
+                    key={pkg.id}
+                    type="button"
+                    onClick={() => setSelectedPkgId(pkg.id)}
+                    className={`p-2.5 rounded-xl border text-center transition-all cursor-pointer ${
+                      selectedPkgId === pkg.id
+                        ? 'border-gold-500 bg-gold-50 shadow-sm ring-1 ring-gold-400'
+                        : 'border-stone-200 bg-white hover:border-stone-300'
+                    }`}
+                  >
+                    <span className="text-[11px] font-bold text-stone-800 block">{pkg.label}</span>
+                    <span className="text-xs font-extrabold text-gold-700 block mt-0.5">{pkg.priceFormatted}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="flex justify-between items-center py-2 border-y border-stone-200">
+              <span className="text-xs text-stone-500 font-medium">Total Pembayaran ({selectedPkg.label})</span>
+              <span className="text-base font-bold text-stone-900">
+                {selectedPkg.priceFormatted} <span className="text-[10px] text-stone-400 font-normal">/ {selectedPkg.days} hari</span>
+              </span>
             </div>
 
             <div className="space-y-2 text-xs text-stone-600">

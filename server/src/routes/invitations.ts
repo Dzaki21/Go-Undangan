@@ -170,7 +170,7 @@ router.post('/:id/submit-payment', async (req: AuthRequest, res: Response): Prom
   try {
     const userId = req.user!.userId;
     const id = req.params.id as string;
-    const { paymentProofUrl } = req.body;
+    const { paymentProofUrl, paymentAmount, durationDays } = req.body;
 
     if (!paymentProofUrl) {
       res.status(400).json({ success: false, message: 'Bukti pembayaran (URL gambar) wajib disertakan' });
@@ -186,12 +186,24 @@ router.post('/:id/submit-payment', async (req: AuthRequest, res: Response): Prom
       return;
     }
 
+    const updateData: any = {
+      paymentProofUrl,
+      paymentStatus: 'pending_approval',
+    };
+
+    if (typeof paymentAmount === 'number' && paymentAmount > 0) {
+      updateData.paymentAmount = paymentAmount;
+    }
+
+    if (typeof durationDays === 'number' && durationDays > 0) {
+      const expires = new Date();
+      expires.setDate(expires.getDate() + durationDays);
+      updateData.deploymentExpiresAt = expires;
+    }
+
     const updated = await prisma.invitation.update({
       where: { id },
-      data: {
-        paymentProofUrl,
-        paymentStatus: 'pending_approval',
-      },
+      data: updateData,
     });
 
     res.json({
