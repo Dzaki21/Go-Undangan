@@ -128,8 +128,8 @@ export const DeployProgressModal: React.FC<DeployProgressModalProps> = ({
         {/* Phase Steps */}
         <div className="space-y-3">
           {allPhases.map((p, idx) => {
-            const isActive = phase !== 'failed' && idx === currentIdx;
-            const isDone = phase !== 'failed' && idx < currentIdx;
+            const isDone = phase !== 'failed' && (idx < currentIdx || phase === 'ready');
+            const isActive = phase !== 'failed' && phase !== 'ready' && idx === currentIdx;
             const isFailed = phase === 'failed' && idx === currentIdx;
 
             return (
