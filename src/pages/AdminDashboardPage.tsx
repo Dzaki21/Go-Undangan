@@ -31,6 +31,8 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
   const [allInvitations, setAllInvitations] = useState<InvitationListItem[]>([]);
   const [loadingInvitations, setLoadingInvitations] = useState(false);
   const [processingId, setProcessingId] = useState<string | null>(null);
+  const [deleteTarget, setDeleteTarget] = useState<InvitationListItem | null>(null);
+  const [deleteConfirmText, setDeleteConfirmText] = useState('');
 
   // Admin Activity Logs
   const [adminLogs, setAdminLogs] = useState<
@@ -156,25 +158,29 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
     }
   };
 
-  // Hapus undangan beserta deployment Vercel
-  const handleDeleteInvitation = async (invitation: InvitationListItem) => {
-    const isReady = invitation.deployStatus === 'ready';
-    const warningText = isReady
-      ? `PERINGATAN: Undangan "/${invitation.slug}" sedang ONLINE di Vercel.\n\nMenghapus undangan ini juga akan MENGHAPUS PROJECT & DOMAIN VERCEL (${invitation.deploymentUrl || ''}) secara permanen!\n\nLanjutkan penghapusan?`
-      : `Yakin ingin menghapus draf undangan "/${invitation.slug}" secara permanen?`;
+  // Buka popup konfirmasi hapus undangan beserta deployment Vercel
+  const handleDeleteInvitation = (invitation: InvitationListItem) => {
+    setDeleteTarget(invitation);
+    setDeleteConfirmText('');
+  };
 
-    if (!confirm(warningText)) return;
+  // Eksekusi hapus setelah Admin mengetik 'setuju'
+  const confirmDeleteInvitation = async () => {
+    if (!deleteTarget || deleteConfirmText.trim().toLowerCase() !== 'setuju') return;
+    const target = deleteTarget;
 
-    setProcessingId(invitation.id);
+    setProcessingId(target.id);
     try {
-      const res = await apiRequest<{ success: boolean; message: string }>(`/api/admin/invitations/${invitation.id}`, {
+      const res = await apiRequest<{ success: boolean; message: string }>(`/api/admin/invitations/${target.id}`, {
         method: 'DELETE',
       });
       addAdminLog(
         'Hapus Undangan & Domain Vercel',
-        res.message || `/${invitation.slug} beserta project & domain Vercel telah dihapus`,
+        res.message || `/${target.slug} beserta project & domain Vercel telah dihapus`,
         'danger'
       );
+      setDeleteTarget(null);
+      setDeleteConfirmText('');
       await fetchInvitations(true);
       fetchStats();
     } catch (err: any) {
@@ -1079,6 +1085,69 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
           )}
         </main>
       </div>
+
+      {/* Delete Confirmation Modal (ketik 'setuju') */}
+      {deleteTarget && (
+        <div className="fixed inset-0 z-50 bg-stone-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-white rounded-3xl shadow-2xl border border-stone-200 w-full max-w-md p-6 space-y-5 animate-fade-in">
+            <div className="text-center space-y-2">
+              <div className="w-14 h-14 rounded-full mx-auto flex items-center justify-center bg-rose-50 text-rose-600 border border-rose-200">
+                <Trash2 className="w-7 h-7" />
+              </div>
+              <h3 className="font-serif text-xl font-bold text-stone-900">
+                Hapus Undangan &amp; Domain Vercel?
+              </h3>
+              <p className="text-xs text-stone-600 leading-relaxed">
+                Anda akan menghapus undangan <span className="font-mono font-bold text-stone-900">/{deleteTarget.slug}</span>
+                {deleteTarget.deploymentUrl && (
+                  <> beserta project &amp; domain Vercel (<span className="font-mono text-rose-600">{deleteTarget.deploymentUrl}</span>)</>
+                )}{' '}
+                secara permanen. Tindakan ini tidak dapat dibatalkan.
+              </p>
+            </div>
+
+            <div className="space-y-2">
+              <label className="block text-xs font-semibold text-stone-700">
+                Ketik <span className="font-mono font-bold text-rose-600 bg-rose-50 px-1.5 py-0.5 rounded">setuju</span> untuk melanjutkan:
+              </label>
+              <input
+                type="text"
+                value={deleteConfirmText}
+                onChange={e => setDeleteConfirmText(e.target.value)}
+                placeholder="Ketik setuju di sini..."
+                autoFocus
+                className="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 focus:outline-none focus:border-rose-500 text-sm"
+              />
+            </div>
+
+            <div className="flex items-center gap-2.5">
+              <button
+                type="button"
+                onClick={() => {
+                  setDeleteTarget(null);
+                  setDeleteConfirmText('');
+                }}
+                disabled={processingId === deleteTarget.id}
+                className="flex-1 py-2.5 px-4 bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-semibold rounded-xl transition-colors cursor-pointer disabled:opacity-50"
+              >
+                Batal
+              </button>
+              <button
+                type="button"
+                onClick={confirmDeleteInvitation}
+                disabled={deleteConfirmText.trim().toLowerCase() !== 'setuju' || processingId === deleteTarget.id}
+                className="flex-1 py-2.5 px-4 bg-rose-600 hover:bg-rose-700 disabled:opacity-40 text-white text-xs font-semibold rounded-xl shadow-md transition-colors cursor-pointer flex items-center justify-center gap-1.5"
+              >
+                {processingId === deleteTarget.id ? (
+                  <><Loader2 className="w-3.5 h-3.5 animate-spin" /> Menghapus...</>
+                ) : (
+                  <><Trash2 className="w-3.5 h-3.5" /> Hapus Permanen</>
+                )}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Logout Confirmation Modal */}
       <LogoutConfirmModal
