@@ -8,6 +8,7 @@ import { ThemeType } from '../themes';
 import { apiRequest, uploadMedia } from '../lib/api';
 import { MasterPresetsResponse, PresetSongItem, TemplateCatalogItem, PaymentStatus } from '../types/api';
 import { PaymentModal } from '../components/PaymentModal';
+import { AlertModal } from '../components/AlertModal';
 
 // ─── FALLBACK PRESET MUSIC LIST (jika backend offline) ───
 const fallbackMusicList: PresetSongItem[] = [
@@ -174,6 +175,7 @@ export const FormBuilderPage: React.FC<FormBuilderPageProps> = ({
   const [paymentStatus, setPaymentStatus] = useState<PaymentStatus>('unpaid');
   const [paymentProofUrl, setPaymentProofUrl] = useState<string | null>(null);
   const [showPaymentModal, setShowPaymentModal] = useState(false);
+  const [showPaymentSuccessPopup, setShowPaymentSuccessPopup] = useState(false);
 
   // Fetch Master Presets
   useEffect(() => {
@@ -993,7 +995,8 @@ export const FormBuilderPage: React.FC<FormBuilderPageProps> = ({
           onClose={() => setShowPaymentModal(false)}
           onSuccessSubmitted={async () => {
             setPaymentStatus('pending_approval');
-            alert('Bukti pembayaran berhasil dikirim! Menunggu konfirmasi dan approval dari Admin.');
+            setShowPaymentModal(false);
+            setShowPaymentSuccessPopup(true);
           }}
           onStartDeploy={() => {
             setShowPaymentModal(false);
@@ -1001,6 +1004,19 @@ export const FormBuilderPage: React.FC<FormBuilderPageProps> = ({
           }}
         />
       )}
+
+      {/* ── POPUP SUKSES PEMBAYARAN ── */}
+      <AlertModal
+        isOpen={showPaymentSuccessPopup}
+        type="success"
+        title="Bukti Pembayaran Terkirim!"
+        message="Bukti transfer Anda berhasil dikirim dan sedang menunggu konfirmasi dari Admin. Anda akan diarahkan kembali ke Dashboard."
+        buttonText="Kembali ke Dashboard"
+        onClose={() => {
+          setShowPaymentSuccessPopup(false);
+          onBack();
+        }}
+      />
     </div>
   );
 };

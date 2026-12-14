@@ -8,6 +8,7 @@ import { apiRequest, removeAuthToken, getStoredUser } from '../lib/api';
 import { InvitationListItem, GuestWishItem } from '../types/api';
 import { PaymentModal } from '../components/PaymentModal';
 import { LogoutConfirmModal } from '../components/LogoutConfirmModal';
+import { AlertModal } from '../components/AlertModal';
 import { BrandLogo } from '../components/BrandLogo';
 
 interface DashboardPageProps {
@@ -35,6 +36,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
   const [copiedField, setCopiedField] = useState<string | null>(null);
   const [payingInvitation, setPayingInvitation] = useState<InvitationListItem | null>(null);
   const [showLogoutModal, setShowLogoutModal] = useState(false);
+  const [showPaymentSuccessPopup, setShowPaymentSuccessPopup] = useState(false);
 
   useEffect(() => {
     fetchInvitations();
@@ -382,8 +384,9 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
           paymentProofUrl={payingInvitation.paymentProofUrl}
           onClose={() => setPayingInvitation(null)}
           onSuccessSubmitted={() => {
+            setPayingInvitation(null);
             fetchInvitations();
-            alert('Bukti pembayaran berhasil dikirim! Menunggu konfirmasi Admin.');
+            setShowPaymentSuccessPopup(true);
           }}
           onStartDeploy={() => {
             const id = payingInvitation.id;
@@ -396,6 +399,16 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
           }}
         />
       )}
+      {/* Payment Success Popup */}
+      <AlertModal
+        isOpen={showPaymentSuccessPopup}
+        type="success"
+        title="Bukti Pembayaran Terkirim!"
+        message="Bukti transfer Anda berhasil dikirim dan sedang menunggu konfirmasi dari Admin."
+        buttonText="OK"
+        onClose={() => setShowPaymentSuccessPopup(false)}
+      />
+
       {/* Logout Confirmation Modal */}
       <LogoutConfirmModal
         isOpen={showLogoutModal}
