@@ -32,6 +32,35 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
   const [loadingInvitations, setLoadingInvitations] = useState(false);
   const [processingId, setProcessingId] = useState<string | null>(null);
 
+  // Admin Activity Logs
+  const [adminLogs, setAdminLogs] = useState<
+    { id: string; time: string; action: string; detail: string; type: 'success' | 'danger' | 'info' }[]
+  >(() => {
+    try {
+      const saved = localStorage.getItem('goundangan_admin_logs');
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
+  });
+
+  const addAdminLog = (action: string, detail: string, type: 'success' | 'danger' | 'info' = 'info') => {
+    const newLog = {
+      id: Date.now().toString() + Math.random().toString(36).slice(2, 6),
+      time: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' }),
+      action,
+      detail,
+      type,
+    };
+    setAdminLogs(prev => {
+      const updated = [newLog, ...prev].slice(0, 50);
+      try {
+        localStorage.setItem('goundangan_admin_logs', JSON.stringify(updated));
+      } catch {}
+      return updated;
+    });
+  };
+
   // Preset songs state
   const [songs, setSongs] = useState<PresetSongItem[]>([]);
   const [loadingSongs, setLoadingSongs] = useState(false);
@@ -85,11 +114,17 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
 
   const handleUpdatePaymentStatus = async (invitationId: string, status: 'approved' | 'rejected' | 'unpaid') => {
     setProcessingId(invitationId);
+    const target = allInvitations.find(i => i.id === invitationId);
     try {
       await apiRequest(`/api/admin/invitations/${invitationId}/payment-status`, {
         method: 'PATCH',
         body: JSON.stringify({ status }),
       });
+      addAdminLog(
+        status === 'approved' ? 'Approve Pembayaran' : status === 'rejected' ? 'Tolak Pembayaran' : 'Batal Approve',
+        `Undangan /${target?.slug || invitationId} diubah menjadi ${status}`,
+        status === 'approved' ? 'success' : 'danger'
+      );
       await fetchInvitations(true);
       fetchStats();
     } catch (err: any) {
@@ -102,11 +137,17 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
   // Set masa aktif / durasi deployment undangan
   const handleUpdateDuration = async (invitationId: string, durationDays: number | null) => {
     setProcessingId(invitationId);
+    const target = allInvitations.find(i => i.id === invitationId);
     try {
       await apiRequest<{ success: boolean; message: string }>(`/api/admin/invitations/${invitationId}/duration`, {
         method: 'PATCH',
         body: JSON.stringify({ durationDays }),
       });
+      addAdminLog(
+        'Ubah Masa Aktif',
+        `Durasi /${target?.slug || invitationId} diatur menjadi ${durationDays ? `${durationDays} hari` : 'Selamanya'}`,
+        'info'
+      );
       await fetchInvitations(true);
     } catch (err: any) {
       alert(err.message || 'Gagal mengatur masa aktif undangan');
@@ -119,16 +160,21 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
   const handleDeleteInvitation = async (invitation: InvitationListItem) => {
     const isReady = invitation.deployStatus === 'ready';
     const warningText = isReady
-      ? `PERINGATAN: Undangan "/${invitation.slug}" sedang ONLINE di Vercel.\n\nMenghapus undangan ini juga akan MENGHAPUS PROJECT & DOMAIN VERCEL secara permanen!\n\nLanjutkan penghapusan?`
+      ? `PERINGATAN: Undangan "/${invitation.slug}" sedang ONLINE di Vercel.\n\nMenghapus undangan ini juga akan MENGHAPUS PROJECT & DOMAIN VERCEL (${invitation.deploymentUrl || ''}) secara permanen!\n\nLanjutkan penghapusan?`
       : `Yakin ingin menghapus draf undangan "/${invitation.slug}" secara permanen?`;
 
     if (!confirm(warningText)) return;
 
     setProcessingId(invitation.id);
     try {
-      await apiRequest<{ success: boolean; message: string }>(`/api/admin/invitations/${invitation.id}`, {
+      const res = await apiRequest<{ success: boolean; message: string }>(`/api/admin/invitations/${invitation.id}`, {
         method: 'DELETE',
       });
+      addAdminLog(
+        'Hapus Undangan & Domain Vercel',
+        res.message || `/${invitation.slug} beserta project & domain Vercel telah dihapus`,
+        'danger'
+      );
       await fetchInvitations(true);
       fetchStats();
     } catch (err: any) {
@@ -668,6 +714,56 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                   </div>
                 )}
               </div>
+
+              {/* LOG AKTIVITAS ADMIN */}
+              <div className="bg-white rounded-2xl border border-stone-200/80 shadow-sm p-5 space-y-3">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <h3 className="font-serif text-base font-bold text-stone-900">Log Aktivitas Admin</h3>
+                    <p className="text-[11px] text-stone-500">Catatan aksi terbaru yang dilakukan administrator</p>
+                  </div>
+                  {adminLogs.length > 0 && (
+                    <button
+                      onClick={() => {
+                        setAdminLogs([]);
+                        localStorage.removeItem('goundangan_admin_logs');
+                      }}
+                      className="text-[11px] text-stone-400 hover:text-rose-600 cursor-pointer"
+                    >
+                      Bersihkan Log
+                    </button>
+                  )}
+                </div>
+
+                {adminLogs.length === 0 ? (
+                  <p className="text-xs text-stone-400 italic py-2">Belum ada aktivitas admin yang tercatat.</p>
+                ) : (
+                  <div className="max-h-56 overflow-y-auto space-y-2 pr-1">
+                    {adminLogs.map(log => (
+                      <div
+                        key={log.id}
+                        className="flex items-start justify-between gap-3 text-xs bg-stone-50 border border-stone-200/70 rounded-xl px-3.5 py-2.5"
+                      >
+                        <div className="space-y-0.5">
+                          <span
+                            className={`font-bold ${
+                              log.type === 'success'
+                                ? 'text-emerald-700'
+                                : log.type === 'danger'
+                                ? 'text-rose-700'
+                                : 'text-stone-800'
+                            }`}
+                          >
+                            {log.action}
+                          </span>
+                          <p className="text-[11px] text-stone-600">{log.detail}</p>
+                        </div>
+                        <span className="font-mono text-[10px] text-stone-400 flex-shrink-0">{log.time}</span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
             </div>
           )}
 
@@ -777,6 +873,19 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                                   {inv.deploymentUrl}
                                 </p>
                               )}
+                              <button
+                                onClick={() => handleDeleteInvitation(inv)}
+                                disabled={processingId === inv.id}
+                                className="mt-1.5 inline-flex items-center gap-1 px-2 py-0.5 bg-rose-50 hover:bg-rose-100 disabled:opacity-50 text-rose-600 rounded text-[10px] font-semibold border border-rose-200 transition-colors cursor-pointer"
+                                title="Hapus undangan dan hapus domain/project dari Vercel"
+                              >
+                                {processingId === inv.id ? (
+                                  <Loader2 className="w-2.5 h-2.5 animate-spin" />
+                                ) : (
+                                  <Trash2 className="w-2.5 h-2.5" />
+                                )}
+                                <span>Hapus Domain & Data</span>
+                              </button>
                             </td>
                             <td className="px-4 py-3">
                               <span className="font-medium text-stone-900">{inv.user?.name || '-'}</span>
@@ -913,6 +1022,56 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                         ))}
                       </tbody>
                     </table>
+                  </div>
+                )}
+              </div>
+
+              {/* LOG AKTIVITAS ADMIN */}
+              <div className="bg-white rounded-2xl border border-stone-200/80 shadow-sm p-5 space-y-3">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <h3 className="font-serif text-base font-bold text-stone-900">Log Aktivitas Admin</h3>
+                    <p className="text-[11px] text-stone-500">Catatan aksi terbaru yang dilakukan administrator</p>
+                  </div>
+                  {adminLogs.length > 0 && (
+                    <button
+                      onClick={() => {
+                        setAdminLogs([]);
+                        localStorage.removeItem('goundangan_admin_logs');
+                      }}
+                      className="text-[11px] text-stone-400 hover:text-rose-600 cursor-pointer"
+                    >
+                      Bersihkan Log
+                    </button>
+                  )}
+                </div>
+
+                {adminLogs.length === 0 ? (
+                  <p className="text-xs text-stone-400 italic py-2">Belum ada aktivitas admin yang tercatat.</p>
+                ) : (
+                  <div className="max-h-56 overflow-y-auto space-y-2 pr-1">
+                    {adminLogs.map(log => (
+                      <div
+                        key={log.id}
+                        className="flex items-start justify-between gap-3 text-xs bg-stone-50 border border-stone-200/70 rounded-xl px-3.5 py-2.5"
+                      >
+                        <div className="space-y-0.5">
+                          <span
+                            className={`font-bold ${
+                              log.type === 'success'
+                                ? 'text-emerald-700'
+                                : log.type === 'danger'
+                                ? 'text-rose-700'
+                                : 'text-stone-800'
+                            }`}
+                          >
+                            {log.action}
+                          </span>
+                          <p className="text-[11px] text-stone-600">{log.detail}</p>
+                        </div>
+                        <span className="font-mono text-[10px] text-stone-400 flex-shrink-0">{log.time}</span>
+                      </div>
+                    ))}
                   </div>
                 )}
               </div>
