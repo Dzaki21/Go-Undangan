@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Send, MessageSquareQuote, CheckCircle2, Heart } from 'lucide-react';
 import { RsvpComment } from '../types/invitation';
 import { ThemeConfig } from '../themes';
@@ -9,6 +9,8 @@ interface RsvpSectionProps {
   groomNick: string;
   brideNick: string;
   themeConfig: ThemeConfig;
+  invitationId?: string;
+  apiBaseUrl?: string;
 }
 
 export const RsvpSection: React.FC<RsvpSectionProps> = ({
@@ -16,28 +18,94 @@ export const RsvpSection: React.FC<RsvpSectionProps> = ({
   groomNick,
   brideNick,
   themeConfig,
+  invitationId,
+  apiBaseUrl,
 }) => {
-  const [comments, setComments] = useState<RsvpComment[]>(defaultComments);
+  const [comments, setComments] = useState<RsvpComment[]>(invitationId ? [] : defaultComments);
   const [name, setName] = useState('');
   const [attendance, setAttendance] = useState<'hadir' | 'ragu' | 'tidak_hadir'>('hadir');
   const [guestCount, setGuestCount] = useState<number>(1);
   const [message, setMessage] = useState('');
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const baseUrl = apiBaseUrl || import.meta.env.VITE_API_URL || 'http://localhost:5000';
+
+  useEffect(() => {
+    if (!invitationId) return;
+    fetch(`${baseUrl}/api/public/wishes/${invitationId}`)
+      .then(res => res.json())
+      .then(json => {
+        if (json?.success && Array.isArray(json.data)) {
+          setComments(
+            json.data.map((w: any) => ({
+              id: w.id,
+              name: w.guestName,
+              attendance: w.attendance,
+              guestCount: w.guestCount,
+              message: w.message,
+              createdAt: new Date(w.createdAt).toLocaleDateString('id-ID', {
+                day: 'numeric',
+                month: 'short',
+                hour: '2-digit',
+                minute: '2-digit',
+              }),
+            }))
+          );
+        }
+      })
+      .catch(console.error);
+  }, [invitationId, baseUrl]);
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name.trim() || !message.trim()) return;
+    if (!name.trim() || !message.trim() || submitting) return;
 
-    const newComment: RsvpComment = {
-      id: Date.now().toString(),
-      name: name.trim(),
-      attendance,
-      guestCount: attendance === 'hadir' ? guestCount : undefined,
-      message: message.trim(),
-      createdAt: 'Baru saja',
-    };
+    if (invitationId) {
+      setSubmitting(true);
+      try {
+        const res = await fetch(`${baseUrl}/api/public/wishes/${invitationId}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            guestName: name.trim(),
+            attendance,
+            guestCount: attendance === 'hadir' ? guestCount : undefined,
+            message: message.trim(),
+          }),
+        });
+        const json = await res.json();
+        if (json?.success && json.data) {
+          const w = json.data;
+          setComments(prev => [
+            {
+              id: w.id,
+              name: w.guestName,
+              attendance: w.attendance,
+              guestCount: w.guestCount,
+              message: w.message,
+              createdAt: 'Baru saja',
+            },
+            ...prev,
+          ]);
+        }
+      } catch (err) {
+        console.error('Gagal mengirim ucapan:', err);
+      } finally {
+        setSubmitting(false);
+      }
+    } else {
+      const newComment: RsvpComment = {
+        id: Date.now().toString(),
+        name: name.trim(),
+        attendance,
+        guestCount: attendance === 'hadir' ? guestCount : undefined,
+        message: message.trim(),
+        createdAt: 'Baru saja',
+      };
+      setComments([newComment, ...comments]);
+    }
 
-    setComments([newComment, ...comments]);
     setName('');
     setMessage('');
     setGuestCount(1);

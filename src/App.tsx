@@ -116,7 +116,7 @@ const InvitationView: React.FC = () => {
   const handleTogglePlay = () => {
     if (!audioRef.current) return;
     if (isPlaying) { audioRef.current.pause(); setIsPlaying(false); }
-    else { audioRef.current.play().then(() => setIsPlaying(true)).catch(() => {}); }
+    else { audioRef.current.play().then(() => setIsPlaying(true)).catch(() => { }); }
   };
 
   return (
@@ -130,7 +130,14 @@ const InvitationView: React.FC = () => {
         <LoveStorySection loveStory={data.loveStory} themeConfig={currentThemeConfig} />
         <GallerySection gallery={data.gallery} themeConfig={currentThemeConfig} />
         <WeddingGiftSection gifts={data.gifts} themeConfig={currentThemeConfig} />
-        <RsvpSection defaultComments={data.defaultComments} groomNick={data.groom.nickName} brideNick={data.bride.nickName} themeConfig={currentThemeConfig} />
+        <RsvpSection
+          defaultComments={isInvitationMode() ? [] : data.defaultComments}
+          groomNick={data.groom.nickName}
+          brideNick={data.bride.nickName}
+          themeConfig={currentThemeConfig}
+          invitationId={(data as any).invitationId}
+          apiBaseUrl={(data as any).apiBaseUrl}
+        />
       </main>
       {isOpen && data.music?.audioUrl && <FloatingMusicPlayer audioRef={audioRef} isPlaying={isPlaying} themeConfig={currentThemeConfig} onTogglePlay={handleTogglePlay} />}
       <DevThemeSwitcher currentTheme={activeTheme} onThemeChange={setActiveTheme} />
@@ -138,9 +145,6 @@ const InvitationView: React.FC = () => {
   );
 };
 
-// ═══════════════════════════════════════════════════
-// ─── PLATFORM BUILDER APP (Router + Role Handler) ──
-// ═══════════════════════════════════════════════════
 const PlatformApp: React.FC = () => {
   const { role, isAuthenticated, logout } = useAuth();
   const [page, setPage] = useState<AppPage>('landing');
@@ -261,7 +265,7 @@ const PlatformApp: React.FC = () => {
             editInvitationId={editInvitationId || undefined}
             onBack={() => setPage('dashboard')}
             onPublished={handlePublished}
-            onSaved={() => {}}
+            onSaved={() => { }}
           />
         </ProtectedRoute>
       )}
