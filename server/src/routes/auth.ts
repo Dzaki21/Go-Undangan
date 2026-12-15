@@ -1,7 +1,7 @@
 import { Router, Request, Response } from 'express';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
-import { prisma } from '../lib/prisma';
+import { prisma, isConnectionError } from '../lib/prisma';
 import { AuthRequest, authenticate } from '../middlewares/auth';
 
 const router = Router();
@@ -62,6 +62,13 @@ router.post('/register', async (req: Request, res: Response): Promise<void> => {
     });
   } catch (error: any) {
     console.error('Error saat register:', error);
+    if (isConnectionError(error)) {
+      res.status(503).json({
+        success: false,
+        message: 'Koneksi ke database Supabase gagal (project database mungkin sedang di-pause atau DATABASE_URL tidak valid). Silakan aktifkan kembali project di dashboard Supabase.',
+      });
+      return;
+    }
     res.status(500).json({ success: false, message: 'Terjadi kesalahan pada server', error: error.message });
   }
 });
@@ -113,6 +120,13 @@ router.post('/login', async (req: Request, res: Response): Promise<void> => {
     });
   } catch (error: any) {
     console.error('Error saat login:', error);
+    if (isConnectionError(error)) {
+      res.status(503).json({
+        success: false,
+        message: 'Koneksi ke database Supabase gagal (project database mungkin sedang di-pause atau DATABASE_URL tidak valid). Silakan aktifkan kembali project di dashboard Supabase.',
+      });
+      return;
+    }
     res.status(500).json({ success: false, message: 'Terjadi kesalahan pada server', error: error.message });
   }
 });

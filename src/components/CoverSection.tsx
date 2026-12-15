@@ -64,6 +64,33 @@ export const CoverSection: React.FC<CoverSectionProps> = ({
           <div className="absolute inset-4 border-2 border-[#b88e63]/30 pointer-events-none rounded-3xl" />
           <div className="absolute inset-6 border border-[#b88e63]/20 pointer-events-none rounded-2xl" />
         </>
+      ) : themeConfig.id === 'batik-modern' ? (
+        <>
+          <div className="absolute top-4 left-6 w-12 h-12 border-2 border-[#c49a46]/50 pointer-events-none rounded-xl">
+            <span className="text-[#d4a853] text-2xl">\u0031\u0032\u003a\u0030\u0030</span>
+          </div>
+          <div className="absolute bottom-4 left-6 w-12 h-12 border-2 border-[#c49a46]/50 pointer-events-none rounded-xl">
+            <span className="text-[#d4a853] text-2xl">\u0031\u0032\u003a\u0030\u0030</span>
+          </div>
+        </>
+      ) : themeConfig.id === 'tropical-garden' ? (
+        <>
+          <div className="absolute top-4 left-6 w-12 h-12 rounded-full bg-[#26de81]/50 pointer-events-none flex items-center justify-center">
+            <span className="text-[#26de81] text-2xl">\u0030\u003a\u0030\u0030</span>
+          </div>
+          <div className="absolute bottom-4 left-6 w-12 h-12 rounded-full bg-[#26de81]/50 pointer-events-none flex items-center justify-center">
+            <span className="text-[#26de81] text-2xl">\u0030\u003a\u0030\u0030</span>
+          </div>
+        </>
+      ) : themeConfig.id === 'art-deco' ? (
+        <>
+          <div className="absolute top-4 left-6 w-16 h-16 border-t-2 border-l-2 border-[#b0c4de]/50 pointer-events-none rounded-tl-xl">
+            <span className="text-[#b0c4de] text-2xl">\u0030\u0026\u0030</span>
+          </div>
+          <div className="absolute bottom-6 right-6 w-16 h-16 border-b-2 border-r-2 border-[#b0c4de]/50 pointer-events-none rounded-br-xl">
+            <span className="text-[#b0cde] text-2xl">\u0030\u0026\u0030</span>
+          </div>
+        </>
       ) : (
         <>
           <div className="absolute top-8 left-8 right-8 bottom-8 border border-white/20 pointer-events-none rounded-3xl" />

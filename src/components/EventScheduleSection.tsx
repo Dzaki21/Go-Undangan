@@ -128,6 +128,12 @@ export const EventScheduleSection: React.FC<EventScheduleSectionProps> = ({
               ? 'bg-[#324b39] border-emerald-700 text-emerald-50'
               : themeConfig.id === 'royal-vintage'
               ? 'bg-[#5e101d] border-[#b88e63]/50 text-[#faede7]'
+              : themeConfig.id === 'batik-modern'
+              ? 'bg-[#1f2621] border-[#c49a46]/30 text-[#e8d5c6]'
+              : themeConfig.id === 'tropical-garden'
+              ? 'bg-[#162d3a] border-[#e9c46a]/30 text-[#d8f3ff]'
+              : themeConfig.id === 'art-deco'
+              ? 'bg-[#1a1a1a] border-[#b0c4de]/20 text-[#e0e7f0]'
               : 'bg-stone-900 border-stone-800 text-white'
           }`}
         >

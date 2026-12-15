@@ -46,6 +46,12 @@ export const LoveStorySection: React.FC<LoveStorySectionProps> = ({ loveStory, t
                     ? 'bg-[#3b5943]'
                     : themeConfig.id === 'royal-vintage'
                     ? 'bg-[#6e1322]'
+                    : themeConfig.id === 'batik-modern'
+                    ? 'bg-[#c49a46]'
+                    : themeConfig.id === 'tropical-garden'
+                    ? 'bg-[#26de81]'
+                    : themeConfig.id === 'art-deco'
+                    ? 'bg-[#b0c4de]'
                     : 'bg-stone-800'
                 }`}
               >

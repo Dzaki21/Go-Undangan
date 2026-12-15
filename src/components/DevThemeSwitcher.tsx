@@ -21,6 +21,9 @@ export const DevThemeSwitcher: React.FC<DevThemeSwitcherProps> = ({
     { key: 'floral', label: 'Floral Sage', dotColor: 'bg-emerald-400 border-emerald-700' },
     { key: 'dark-luxury', label: 'Dark Luxury', dotColor: 'bg-stone-900 border-gold-400' },
     { key: 'royal-vintage', label: 'Royal Vintage', dotColor: 'bg-[#6e1322] border-[#b88e63]' },
+    { key: 'batik-modern', label: 'Batik Modern', dotColor: 'bg-[#d4a853] border-[#c49a46]' },
+    { key: 'tropical-garden', label: 'Tropical Garden', dotColor: 'bg-[#e9c46a] border-[#26de81]' },
+    { key: 'art-deco', label: 'Art Deco', dotColor: 'bg-[#b0c4de] border-[#f39c12]' },
   ];
 
   return (

@@ -40,18 +40,36 @@ export async function apiRequest<T = any>(
     headers['Content-Type'] = 'application/json';
   }
 
-  const response = await fetch(`${API_URL}${endpoint}`, {
-    ...options,
-    headers,
-  });
+  let response: Response;
 
-  const data = await response.json();
-
-  if (!response.ok) {
-    throw new Error(data.message || 'Terjadi kesalahan saat memproses permintaan');
+  try {
+    response = await fetch(`${API_URL}${endpoint}`, {
+      ...options,
+      headers,
+    });
+  } catch {
+    throw new Error(
+      'Tidak dapat terhubung ke server. Pastikan backend sudah berjalan dan koneksi internet Anda stabil.'
+    );
   }
 
-  return data;
+  const contentType = response.headers.get('content-type') || '';
+  let data: any = null;
+
+  if (contentType.includes('application/json')) {
+    data = await response.json().catch(() => null);
+  } else {
+    const text = await response.text().catch(() => '');
+    data = text ? { message: text } : null;
+  }
+
+  if (!response.ok) {
+    throw new Error(
+      data?.message || `Terjadi kesalahan saat memproses permintaan (${response.status})`
+    );
+  }
+
+  return data as T;
 }
 
 export async function uploadMedia(file: File): Promise<string> {

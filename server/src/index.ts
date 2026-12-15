@@ -1,6 +1,6 @@
+import 'dotenv/config';
 import express, { Request, Response } from 'express';
 import cors from 'cors';
-import dotenv from 'dotenv';
 import authRoutes from './routes/auth';
 import invitationRoutes from './routes/invitations';
 import uploadRoutes from './routes/upload';
@@ -8,8 +8,6 @@ import deployRoutes from './routes/deploy';
 import publicWishesRoutes from './routes/publicWishes';
 import adminRoutes from './routes/admin';
 import masterRoutes from './routes/master';
-
-dotenv.config();
 
 const app = express();
 const port = process.env.PORT || 5000;
